@@ -1,47 +1,74 @@
 # DevAid
 
 <p align="center">
-  <strong>Build better. Debug smarter. Ship confidently.</strong>
-  <br />
-  A free, open-source, local-first toolkit for everyday developer workflows.
+  <img src="https://img.shields.io/badge/DevAid-v0.3.0-7257ff?style=for-the-badge&logo=python&logoColor=white" alt="DevAid v0.3.0" />
+  <img src="https://img.shields.io/badge/Local--first-Privacy--minded-16a34a?style=for-the-badge" alt="Local first" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/11kzpk-1906/DevAid/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/11kzpk-1906/DevAid?display_name=tag" /></a>
+  <strong>Build better. Debug smarter. Ship confidently.</strong>
+  <br />
+  A free, open-source developer toolkit for project diagnostics, security hygiene, and everyday workflows.
+</p>
+
+<p align="center">
+  <a href="https://github.com/11kzpk-1906/DevAid/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/11kzpk-1906/DevAid?display_name=tag&label=latest%20release" /></a>
   <a href="https://github.com/11kzpk-1906/DevAid/blob/main/LICENSE"><img alt="MIT License" src="https://img.shields.io/badge/License-MIT-blue.svg" /></a>
-  <img alt="Free core tools" src="https://img.shields.io/badge/Core%20Tools-Free-2ea44f" />
-  <a href="https://github.com/11kzpk-1906/DevAid/actions"><img alt="CI" src="https://github.com/11kzpk-1906/DevAid/actions/workflows/cli-tests.yml/badge.svg" /></a>
+  <a href="https://github.com/11kzpk-1906/DevAid/actions/workflows/cli-tests.yml"><img alt="CLI tests" src="https://github.com/11kzpk-1906/DevAid/actions/workflows/cli-tests.yml/badge.svg" /></a>
+  <a href="https://github.com/11kzpk-1906/DevAid/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/11kzpk-1906/DevAid?style=flat" /></a>
+  <a href="https://github.com/11kzpk-1906/DevAid/issues"><img alt="GitHub issues" src="https://img.shields.io/github/issues/11kzpk-1906/DevAid" /></a>
+  <img alt="Python 3.11+" src="https://img.shields.io/badge/Python-3.11%2B-3776AB?logo=python&logoColor=white" />
+</p>
+
+<p align="center">
+  <a href="#get-started">Get started</a> ·
+  <a href="#what-you-can-do">Features</a> ·
+  <a href="#available-cli-commands">CLI reference</a> ·
+  <a href="#browser-tools">Browser tools</a> ·
+  <a href="#privacy-and-security">Privacy</a> ·
+  <a href="#contributing">Contribute</a>
 </p>
 
 ---
 
 ## What is DevAid?
 
-**DevAid helps developers understand, inspect, and improve their projects without depending on a paid cloud service or an AI API.**
+**DevAid is a practical toolkit that helps developers inspect, understand, and improve software projects — without requiring a paid cloud service or AI API.**
 
-It brings together a Python command-line interface (CLI) and a collection of static browser tools. The CLI focuses on local project diagnostics, while the browser tools help with common development tasks such as inspecting JSON, comparing text, checking configuration, and understanding Git commands.
+It combines a Python command-line interface with lightweight browser utilities. Use the CLI for local project analysis, diagnostics, security checks, backups, snapshots, and reports. Use the browser tools for quick tasks such as inspecting JSON, comparing text, reviewing workflow files, and understanding Git commands.
 
-DevAid is designed to be useful without AI. Local-first behavior is preferred, and network access is limited to features that explicitly need it.
+DevAid is designed around three principles:
 
-## Highlights
+- **Local-first:** analyze project files on your machine by default.
+- **Useful without AI:** core tools work without an AI model, subscription, or paid API.
+- **Transparent:** network-dependent behavior is limited to features that explicitly need it, and diagnostic findings explain their limitations.
 
-- **Local-first diagnostics:** inspect project structure, configuration, dependencies, tests, security hygiene, and more.
-- **Cross-platform releases:** downloadable CLI bundles for Windows x64, Linux x64, and macOS ARM64.
-- **Browser utilities:** use practical tools directly in your browser.
-- **No paid API required:** core functionality does not depend on a subscription or paid AI service.
-- **Open source:** inspect the code, report issues, and contribute improvements.
+## What you can do
 
-## Download DevAid
+| Area | What DevAid helps with |
+| --- | --- |
+| **Project health** | Inspect project structure, languages, frameworks, dependencies, configuration, documentation, and environment setup. |
+| **Security hygiene** | Find likely exposed secrets, review risky source patterns, inspect CI/container settings, and calculate a security posture score. |
+| **Testing & delivery** | Check test readiness, review release metadata, inspect deployment configuration, and generate diagnostic reports. |
+| **Project safety nets** | Create and verify ZIP backups, restore into a new directory, and compare file-hash snapshots. |
+| **Developer utilities** | Explore Git state, inspect APIs, generate SBOMs, review licenses, and export SARIF. |
+| **Browser toolkit** | Use static utilities for JSON, YAML, regex, text diffs, Docker, GitHub workflows, README quality, and more. |
 
-The current development version is **v0.3.0**. The release is being polished; until its publication, **v0.2.0 remains the latest stable download**.
+## Get started
 
-**[View all DevAid releases](https://github.com/11kzpk-1906/DevAid/releases)**
+### Download the latest release
 
-| Platform | Release asset | Architecture |
+**Current stable release: [DevAid v0.3.0](https://github.com/11kzpk-1906/DevAid/releases/tag/v0.3.0)**
+
+Download the archive that matches both your operating system and CPU architecture:
+
+| Platform | Download | Architecture |
 | --- | --- | --- |
 | Windows | `devaid-windows-x64.zip` | x64 |
 | Linux | `devaid-linux-x64.zip` | x64 |
 | macOS | `devaid-macos-arm64.zip` | Apple Silicon (ARM64) |
+
+[Browse all releases and checksums](https://github.com/11kzpk-1906/DevAid/releases).
 
 ### Run the standalone CLI
 
@@ -99,7 +126,7 @@ Get-FileHash .\\devaid-windows-x64.zip -Algorithm SHA256
 A matching SHA-256 value confirms the downloaded file matches the published checksum. It does not by itself prove who built the file or that the software is vulnerability-free.
 
 
-> **Platform note:** published binaries are available for Windows x64, Linux x64, and macOS ARM64 (Apple Silicon). The CLI test suite runs on Windows, Linux, and macOS with Python 3.11. See the [platform support matrix](docs/platform-support.md) for verified coverage and untested combinations.
+> **Platform note:** the latest release publishes binaries for Windows x64, Linux x64, and macOS ARM64 (Apple Silicon). The CLI test workflow covers Windows, Ubuntu Linux, and macOS on Python 3.11. See the [platform support matrix](docs/platform-support.md) for verified coverage and untested combinations.
 
 ## Available CLI commands
 
