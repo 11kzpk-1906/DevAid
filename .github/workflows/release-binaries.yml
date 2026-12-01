@@ -2,6 +2,11 @@ name: Build Cross-Platform Binaries
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: "Tag of the existing saved release"
+        required: true
+        type: string
 
   push:
     tags:
@@ -155,9 +160,9 @@ jobs:
           retention-days: 14
 
   publish:
-    name: Publish GitHub Release
+    name: Upload to Saved GitHub Release
     needs: build
-    if: github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v')
+    if: github.event_name == 'workflow_dispatch' || (github.event_name == 'push' && startsWith(github.ref, 'refs/tags/v'))
     runs-on: ubuntu-latest
     permissions:
       contents: write
@@ -203,14 +208,14 @@ jobs:
           test "$(wc -l < SHA256SUMS.txt)" -eq 3
           sha256sum --check SHA256SUMS.txt
 
-      - name: Create GitHub Release and upload assets
+      - name: Upload assets to saved release
         env:
           GH_TOKEN: ${{ github.token }}
+          RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
         run: |
-          gh release create "$GITHUB_REF_NAME" \
+          gh release upload "$RELEASE_TAG" \
             dist/devaid-windows-x64.zip \
             dist/devaid-linux-x64.zip \
             dist/devaid-macos-arm64.zip \
             dist/SHA256SUMS.txt \
-            --verify-tag \
-            --generate-notes
+            --clobber
