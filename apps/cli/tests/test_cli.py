@@ -1,3 +1,4 @@
+from importlib.metadata import version
 from pathlib import Path
 
 from devaid.main import app
@@ -9,7 +10,7 @@ runner = CliRunner()
 def test_version_command() -> None:
     result = runner.invoke(app, ["version"])
     assert result.exit_code == 0
-    assert "0.3.0" in result.output
+    assert f"v{version('devaid')}" in result.output
 
 
 def test_help_command() -> None:
