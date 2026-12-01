@@ -212,10 +212,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           RELEASE_TAG: ${{ github.event_name == 'workflow_dispatch' && inputs.release_tag || github.ref_name }}
-        run: |
-          gh release upload "$RELEASE_TAG" \
-            dist/devaid-windows-x64.zip \
-            dist/devaid-linux-x64.zip \
-            dist/devaid-macos-arm64.zip \
-            dist/SHA256SUMS.txt \
-            --clobber
+        run: gh release upload "$RELEASE_TAG" dist/devaid-windows-x64.zip dist/devaid-linux-x64.zip dist/devaid-macos-arm64.zip dist/SHA256SUMS.txt --clobber --repo 11kzpk-1906/DevAid
