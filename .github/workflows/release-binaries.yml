@@ -61,17 +61,8 @@ jobs:
 
       - name: Build standalone executable (Windows)
         if: runner.os == 'Windows'
-        shell: cmd
-        run: |
-          uv run --with pyinstaller pyinstaller ^
-            --clean ^
-            --noconfirm ^
-            --onefile ^
-            --name devaid ^
-            --paths apps/cli/src ^
-            --collect-submodules devaid ^
-            --copy-metadata devaid ^
-            apps/cli/src/devaid/main.py
+        shell: pwsh
+        run: uv run --with pyinstaller pyinstaller --clean --noconfirm --onefile --name devaid --paths apps/cli/src --collect-submodules devaid --copy-metadata devaid apps/cli/src/devaid/main.py
 
       - name: Build standalone executable (Linux/macOS)
         if: runner.os != 'Windows'
