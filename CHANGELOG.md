@@ -2,6 +2,19 @@
 
 All notable changes to DevAid are documented here.
 
+## [0.6.0] - 2026-12-02
+
+### Added
+- Unified `devaid intelligence` project analysis.
+- Dependency inventory subcommands for outdated declarations, unused-package
+  review, direct dependency graphs, and dependency health.
+- Code quality analysis for complexity, duplicates, TODO/FIXME markers,
+  maintainability, and unusually large source files.
+- Architecture analysis for entry points, module relationships, and circular
+  import candidates.
+- License scan, report, and policy-check subcommands.
+- HTML support in the diagnostic report exporter.
+
 ## [0.5.0] - 2026-12-02
 
 ### Added

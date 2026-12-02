@@ -1,7 +1,7 @@
 # DevAid
 
 <p align="center">
-  <img src="https://img.shields.io/badge/DevAid-v0.5.0-7257ff?style=for-the-badge&logo=python&logoColor=white" alt="DevAid v0.5.0" />
+  <img src="https://img.shields.io/badge/DevAid-v0.6.0-7257ff?style=for-the-badge&logo=python&logoColor=white" alt="DevAid v0.6.0" />
   <img src="https://img.shields.io/badge/Local--first-Privacy--minded-16a34a?style=for-the-badge" alt="Local first" />
 </p>
 
@@ -58,7 +58,7 @@ DevAid is designed around three principles:
 
 ### Download the latest release
 
-**Current stable release: [DevAid v0.5.0](https://github.com/11kzpk-1906/DevAid/releases/tag/v0.5.0)**
+**Current stable release: [DevAid v0.6.0](https://github.com/11kzpk-1906/DevAid/releases/tag/v0.6.0)**
 
 Download the archive that matches both your operating system and CPU architecture:
 
@@ -148,6 +148,21 @@ Run `devaid --help` to see the commands available in your installed version. Com
 | `devaid explain` | Explain supported programming errors and suggest troubleshooting steps. |
 | `devaid analyze PATH` | Identify project languages, frameworks, and package managers. |
 | `devaid deps PATH` | Inspect dependency manifests offline. |
+| `devaid deps-outdated PATH` | Review unpinned or unbounded dependency declarations. |
+| `devaid deps-unused PATH` | Heuristically identify potentially unused dependencies. |
+| `devaid deps-graph PATH` | Display direct dependency inventory and ecosystem relationships. |
+| `devaid deps-health PATH` | Generate an offline dependency health score. |
+| `devaid code analyze PATH` | Analyze complexity, duplication, TODO debt, large files, and maintainability. |
+| `devaid code complexity PATH` | List highly complex Python functions. |
+| `devaid code duplicates PATH` | Identify potentially duplicated source files. |
+| `devaid code maintainability PATH` | Print an estimated maintainability score. |
+| `devaid architecture analyze PATH` | Identify entry points and module relationships. |
+| `devaid architecture map PATH` | Display static module import relationships. |
+| `devaid architecture report --output FILE` | Export architecture findings as JSON. |
+| `devaid license scan PATH` | Inventory dependency licenses. |
+| `devaid license report --output FILE` | Export license findings as JSON. |
+| `devaid license check PATH` | Check licenses against a `.devaid.toml` policy. |
+| `devaid intelligence PATH --format table\|json` | Run the unified software intelligence analysis. |
 | `devaid doctor PATH` | Run the full set of local project diagnostics. |
 | `devaid suggest PATH` | Recommend practical project setup improvements. |
 | `devaid test-doctor PATH` | Check test and CI readiness without running the test suite. |

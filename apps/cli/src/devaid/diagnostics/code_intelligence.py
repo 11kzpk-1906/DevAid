@@ -1,12 +1,10 @@
-"""Static code quality and maintainability analysis."""
-
 from __future__ import annotations
 
 import ast
 import hashlib
 from collections import defaultdict
+from collections.abc import Iterable
 from pathlib import Path
-from typing import Iterable
 
 SKIPPED = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build"}
 SOURCE_SUFFIXES = {".py", ".js", ".jsx", ".ts", ".tsx", ".java", ".go", ".rs", ".c", ".cpp"}

@@ -5,7 +5,12 @@ from __future__ import annotations
 from pathlib import Path
 from typing import Any
 
-from devaid.analyzers.project import _detect_frameworks, _detect_languages, _detect_package_managers, _read_manifest_text
+from devaid.analyzers.project import (
+    _detect_frameworks,
+    _detect_languages,
+    _detect_package_managers,
+    _read_manifest_text,
+)
 from devaid.diagnostics.audit import collect_project_audit
 from devaid.diagnostics.code_intelligence import analyze_code
 from devaid.diagnostics.health import _has_tests
@@ -28,7 +33,10 @@ def calculate_project_intelligence(root: Path) -> dict[str, Any]:
     audit = collect_project_audit(root)
 
     project_health = 100
-    project_health -= sum(12 if item[0] == "HIGH" else 6 if item[0] == "MEDIUM" else 3 for item in audit)
+    project_health -= sum(
+        12 if item[0] == "HIGH" else 6 if item[0] == "MEDIUM" else 3
+        for item in audit
+    )
     project_health = max(0, min(100, project_health))
 
     dependency_health = 100
@@ -67,7 +75,7 @@ def calculate_project_intelligence(root: Path) -> dict[str, Any]:
             "project": project_health,
             "dependency": dependency_health,
             "codeQuality": int(code["maintainability"]),
-            "security": 100 - min(100, len(licenses["summary"]["denied"]) * 10),
+            "security": 100 - min(100, licenses["summary"]["denied"] * 10),
         },
         "metrics": {
             "sourceFiles": code["sourceFiles"],
