@@ -1,6 +1,7 @@
 # ruff: noqa: I001
 import json
 import zipfile
+from dataclasses import asdict
 from pathlib import Path
 
 import typer
@@ -449,8 +450,6 @@ def migrate_analyze(
         raise typer.BadParameter(str(error)) from error
 
     if output_format == "json":
-        from dataclasses import asdict
-
         console.print_json(json.dumps(asdict(result), sort_keys=True))
         return
 
