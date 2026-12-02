@@ -1,7 +1,7 @@
 # DevAid
 
 <p align="center">
-  <img src="https://img.shields.io/badge/DevAid-v0.3.0-7257ff?style=for-the-badge&logo=python&logoColor=white" alt="DevAid v0.3.0" />
+  <img src="https://img.shields.io/badge/DevAid-v0.5.0-7257ff?style=for-the-badge&logo=python&logoColor=white" alt="DevAid v0.5.0" />
   <img src="https://img.shields.io/badge/Local--first-Privacy--minded-16a34a?style=for-the-badge" alt="Local first" />
 </p>
 
@@ -58,7 +58,7 @@ DevAid is designed around three principles:
 
 ### Download the latest release
 
-**Current stable release: [DevAid v0.3.0](https://github.com/11kzpk-1906/DevAid/releases/tag/v0.3.0)**
+**Current stable release: [DevAid v0.5.0](https://github.com/11kzpk-1906/DevAid/releases/tag/v0.5.0)**
 
 Download the archive that matches both your operating system and CPU architecture:
 
@@ -178,6 +178,7 @@ Run `devaid --help` to see the commands available in your installed version. Com
 | `devaid coverage --path PATH` | Read existing coverage reports; `--run-tests` opts into executing pytest under coverage.py. |
 | `devaid history --path PATH` / `history-compare BEFORE AFTER` | Save and compare local health scores and metadata-only findings. |
 | `devaid explore --path PATH` | Display a bounded project tree. |
+| `devaid audit PATH` | Find common developer problems and show practical solutions. |
 | `devaid plugins` | List installed analyzer plugins without importing plugin code. |
 | `devaid plugin-run NAME PATH` | Explicitly load and run one installed analyzer plugin. |
 | `devaid dashboard PATH` | Open an interactive terminal menu for common diagnostics. |

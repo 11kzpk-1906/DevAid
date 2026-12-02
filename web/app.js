@@ -1,17 +1,150 @@
-const el=(id)=>document.getElementById(id);
-function jsonTransform(minify){try{const value=JSON.parse(el("json").value);el("result").value=minify?JSON.stringify(value):JSON.stringify(value,null,2);el("json-status").textContent="Valid JSON.";el("json-status").style.color="var(--green)";}catch(error){el("result").value="";el("json-status").textContent="Invalid JSON: "+error.message;el("json-status").style.color="#ff9999";}}
-el("format").addEventListener("click",()=>jsonTransform(false));el("minify").addEventListener("click",()=>jsonTransform(true));el("clear").addEventListener("click",()=>{el("json").value="";el("result").value="";el("json-status").textContent="Cleared.";});
-el("copy").addEventListener("click",async()=>{if(!el("result").value)return;try{await navigator.clipboard.writeText(el("result").value);el("json-status").textContent="Copied.";}catch{el("json-status").textContent="Clipboard unavailable in this browser."; }});
-el("run-regex").addEventListener("click",()=>{try{const flags=el("flags").value;const regex=new RegExp(el("pattern").value,flags.includes("g")?flags:flags+"g");const found=[...el("sample").value.matchAll(regex)];el("matches").textContent=found.length?found.map((m,i)=>String(i+1)+". "+JSON.stringify(m[0])+" at index "+m.index).join("\n"):"No matches found.";el("regex-status").textContent=found.length+" match(es).";el("regex-status").style.color="var(--green)";}catch(error){el("matches").textContent="";el("regex-status").textContent="Invalid regex: "+error.message;el("regex-status").style.color="#ff9999";}});
-function transformUrl(encode) {
-  const value=el("url-input").value;const mode=el("url-mode").value;
-  const transform=mode==="uri"?(encode?encodeURI:decodeURI):(encode?encodeURIComponent:decodeURIComponent);
-  try{el("url-output").value=transform(value);el("url-status").textContent=encode?"Encoded successfully.":"Decoded successfully.";el("url-status").style.color="var(--green)";}
-  catch(error){el("url-output").value="";el("url-status").textContent="Could not decode input: "+error.message;el("url-status").style.color="#ff9999";}
+const el = (id) => document.getElementById(id);
+
+function setStatus(id, message, kind = "muted") {
+  const status = el(id);
+  status.textContent = message;
+  status.dataset.kind = kind;
 }
-el("url-encode").addEventListener("click",()=>transformUrl(true));el("url-decode").addEventListener("click",()=>transformUrl(false));
-el("url-clear").addEventListener("click",()=>{el("url-input").value="";el("url-output").value="";el("url-status").textContent="Cleared.";el("url-status").style.color="var(--muted)";});
-el("url-copy").addEventListener("click",async()=>{if(!el("url-output").value)return;try{await navigator.clipboard.writeText(el("url-output").value);el("url-status").textContent="Copied.";}catch{el("url-status").textContent="Clipboard unavailable in this browser.";}});
+
+async function copyText(text, statusId, successMessage) {
+  if (!text) {
+    return;
+  }
+
+  try {
+    await navigator.clipboard.writeText(text);
+    setStatus(statusId, successMessage, "success");
+  } catch {
+    setStatus(statusId, "Clipboard access is unavailable in this browser.", "error");
+  }
+}
+
+function transformJson(minify) {
+  try {
+    const value = JSON.parse(el("json").value);
+    el("result").value = minify
+      ? JSON.stringify(value)
+      : JSON.stringify(value, null, 2);
+    setStatus("json-status", "Valid JSON.", "success");
+  } catch (error) {
+    el("result").value = "";
+    setStatus("json-status", `Invalid JSON: ${error.message}`, "error");
+  }
+}
+
+el("format").addEventListener("click", () => transformJson(false));
+el("minify").addEventListener("click", () => transformJson(true));
+el("clear").addEventListener("click", () => {
+  el("json").value = "";
+  el("result").value = "";
+  setStatus("json-status", "Cleared.");
+});
+el("copy").addEventListener("click", () => {
+  copyText(el("result").value, "json-status", "Copied.");
+});
+
+el("run-regex").addEventListener("click", () => {
+  try {
+    const suppliedFlags = el("flags").value;
+    const flags = suppliedFlags.includes("g") ? suppliedFlags : `${suppliedFlags}g`;
+    const regex = new RegExp(el("pattern").value, flags);
+    const matches = [...el("sample").value.matchAll(regex)];
+
+    el("matches").textContent = matches.length
+      ? matches.map((match, index) =>
+          `${index + 1}. ${JSON.stringify(match[0])} at index ${match.index}`,
+        ).join("\n")
+      : "No matches found.";
+    setStatus("regex-status", `${matches.length} match(es).`, "success");
+  } catch (error) {
+    el("matches").textContent = "";
+    setStatus("regex-status", `Invalid regex: ${error.message}`, "error");
+  }
+});
+
+function transformUrl(encode) {
+  const value = el("url-input").value;
+  const mode = el("url-mode").value;
+  const transformer = mode === "uri"
+    ? (encode ? encodeURI : decodeURI)
+    : (encode ? encodeURIComponent : decodeURIComponent);
+
+  try {
+    el("url-output").value = transformer(value);
+    setStatus(
+      "url-status",
+      encode ? "Encoded successfully." : "Decoded successfully.",
+      "success",
+    );
+  } catch (error) {
+    el("url-output").value = "";
+    setStatus("url-status", `Could not decode input: ${error.message}`, "error");
+  }
+}
+
+el("url-encode").addEventListener("click", () => transformUrl(true));
+el("url-decode").addEventListener("click", () => transformUrl(false));
+el("url-clear").addEventListener("click", () => {
+  el("url-input").value = "";
+  el("url-output").value = "";
+  setStatus("url-status", "Cleared.");
+});
+el("url-copy").addEventListener("click", () => {
+  copyText(el("url-output").value, "url-status", "Copied.");
+});
+
+el("generate-readiness").addEventListener("click", () => {
+  const completed = new Set(
+    [...document.querySelectorAll("#readiness-options input:checked")]
+      .map((checkbox) => checkbox.value),
+  );
+  const allItems = [
+    ...document.querySelectorAll("#readiness-options input"),
+  ].map((checkbox) => checkbox.value);
+  const missing = allItems.filter((item) => !completed.has(item));
+  const output = el("readiness-output");
+  output.replaceChildren();
+
+  if (missing.length === 0) {
+    el("readiness-summary").textContent = "8 of 8 readiness areas complete";
+    setStatus("readiness-status", "This project covers all listed readiness areas.", "success");
+  } else {
+    el("readiness-summary").textContent =
+      `${completed.size} complete · ${missing.length} remaining`;
+    setStatus(
+      "readiness-status",
+      "Prioritized improvement plan created.",
+      "success",
+    );
+  }
+
+  const priorities = [
+    "Secret-safe .gitignore and environment template",
+    "Automated tests",
+    "CI test and lint workflow",
+    "README and setup documentation",
+    "License and security policy",
+  ];
+  const orderedMissing = [
+    ...missing.filter((item) => priorities.includes(item)),
+    ...missing.filter((item) => !priorities.includes(item)),
+  ];
+
+  orderedMissing.forEach((item, index) => {
+    const row = document.createElement("p");
+    row.textContent = `${index + 1}. ${item} — add this first because it reduces setup, review, or release risk.`;
+    output.append(row);
+  });
+});
+
+el("clear-readiness").addEventListener("click", () => {
+  document.querySelectorAll("#readiness-options input").forEach((checkbox) => {
+    checkbox.checked = false;
+  });
+  el("readiness-output").replaceChildren();
+  el("readiness-summary").textContent = "";
+  setStatus("readiness-status", "Checklist cleared.");
+});
 
 // Line-based LCS diff. Inputs are capped to keep memory use predictable in the browser.
 function buildLineDiff(beforeText,afterText){

@@ -1,12 +1,12 @@
 {
   "name": "devaid",
-  "version": "0.1.0",
+  "version": "0.5.0",
   "private": true,
   "description": "Open-source developer toolkit",
   "scripts": {
-    "dev:web": "pnpm --dir apps/web dev",
-    "build:web": "pnpm --dir apps/web build",
-    "test:web": "pnpm --dir apps/web test",
+    "dev:web": "python -m http.server 4173 --directory web",
+    "build:web": "node scripts/build_web.mjs",
+    "test:web": "node --check web/app.js",
     "format": "prettier --write ."
   },
   "devDependencies": {

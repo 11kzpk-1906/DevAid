@@ -6,6 +6,7 @@ from rich.console import Console
 from rich.rule import Rule
 
 from devaid.diagnostics.accessibility import accessibility_doctor
+from devaid.diagnostics.audit import project_audit
 from devaid.diagnostics.config import check_config
 from devaid.diagnostics.dependencies import check_dependencies
 from devaid.diagnostics.deployment import check_deployment
@@ -44,6 +45,7 @@ def run_doctor(path: Path) -> None:
 
     checks: tuple[tuple[str, str, Callable[[], None]], ...] = (
         ("health", "Project health", lambda: health_check(root)),
+        ("audit", "Project problem finder", lambda: project_audit(root)),
         ("dependencies", "Dependencies", lambda: check_dependencies(root)),
         ("configuration", "Configuration", lambda: check_config(root)),
         ("deployment", "Deployment", lambda: check_deployment(root)),

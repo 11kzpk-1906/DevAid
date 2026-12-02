@@ -2,6 +2,27 @@
 
 All notable changes to DevAid are documented here.
 
+## [0.5.0] - 2026-12-02
+
+### Added
+- A project problem-finder audit covering licensing, CI, tests, lockfiles,
+  contribution guidance, security policies, pull request templates,
+  environment-file hygiene, and TODO/FIXME debt.
+- A new `devaid audit` command with priority, impact, and solution output.
+- Project Audit integration in the Full Doctor workflow.
+
+## [0.4.0] - 2026-12-02
+
+### Added
+- A runnable static browser-tool development server and web build script.
+- Web source syntax checks in the project scripts and release tooling.
+
+### Improved
+- Refined browser-tool presentation for smaller screens and keyboard use.
+- Updated Python and JavaScript project scripts for clearer local development.
+- Synced and upgraded the Python development toolchain.
+- Standardized test execution through `python -m pytest` across supported platforms.
+
 ## [0.3.0] - 2026-11-10
 
 ### Added

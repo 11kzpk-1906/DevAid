@@ -15,6 +15,7 @@ from devaid.commands.explain import explain
 from devaid.commands.snapshot import compare_snapshots, create_snapshot
 from devaid.commands.update_checker import update_check
 from devaid.diagnostics.accessibility import accessibility_doctor
+from devaid.diagnostics.audit import project_audit
 from devaid.diagnostics.api import inspect_api
 from devaid.diagnostics.config import check_config
 from devaid.diagnostics.dependencies import check_dependencies
@@ -115,6 +116,7 @@ app.command(name="coverage")(coverage_command)
 app.command(name="history")(history_command)
 app.command(name="history-compare")(history_compare_command)
 app.command(name="explore")(explorer_command)
+app.command(name="audit")(project_audit)
 
 
 @app.command()
