@@ -1,7 +1,7 @@
 # DevAid
 
 <p align="center">
-  <img src="https://img.shields.io/badge/DevAid-v0.6.0-7257ff?style=for-the-badge&logo=python&logoColor=white" alt="DevAid v0.6.0" />
+  <img src="https://img.shields.io/badge/DevAid-v0.4.0-7257ff?style=for-the-badge&logo=python&logoColor=white" alt="DevAid v0.4.0" />
   <img src="https://img.shields.io/badge/Local--first-Privacy--minded-16a34a?style=for-the-badge" alt="Local first" />
 </p>
 
@@ -58,7 +58,7 @@ DevAid is designed around three principles:
 
 ### Download the latest release
 
-**Current stable release: [DevAid v0.6.0](https://github.com/11kzpk-1906/DevAid/releases/tag/v0.6.0)**
+**Current project version: DevAid v0.4.0. The v0.4.0 release is planned for December 31, 2026 and is not published yet.**
 
 Download the archive that matches both your operating system and CPU architecture:
 
