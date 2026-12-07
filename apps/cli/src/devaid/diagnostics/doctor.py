@@ -32,8 +32,10 @@ from devaid.settings import load_skipped_checks
 console = Console()
 
 
-def run_doctor(path: Path) -> None:
+def run_doctor(path: str) -> None:
     """Run all project checks locally or against a temporary remote clone."""
+    # Keep the CLI argument as text: pathlib.Path on Windows rewrites URL
+    # separators (https://...) into backslashes before remote detection.
     raw_path = str(path)
     is_remote = raw_path.startswith("https://")
     if is_remote:
@@ -51,7 +53,7 @@ def run_doctor(path: Path) -> None:
         console.print("[dim]Temporary repository removed.[/dim]")
         return
 
-    _run_checks(path, remote=False)
+    _run_checks(Path(raw_path), remote=False)
 
 
 def _run_checks(path: Path, *, remote: bool) -> None:
