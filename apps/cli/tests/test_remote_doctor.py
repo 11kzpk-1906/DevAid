@@ -37,7 +37,7 @@ def test_clone_repository_uses_argument_list_and_never_a_shell(tmp_path: Path) -
     assert args[0][:5] == ["git", "clone", "--depth", "1", "--"]
     assert args[0][-1] == str(destination)
     assert kwargs["check"] is True
-    assert kwargs["shell"] if "shell" in kwargs else False is False
+    assert "shell" not in kwargs or kwargs["shell"] is False
     assert kwargs["timeout"] == 120
 
 
