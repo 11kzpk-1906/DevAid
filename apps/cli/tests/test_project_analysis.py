@@ -36,3 +36,35 @@ def test_detect_package_managers_includes_composer_and_bundler(
 
     assert "Composer" in detected
     assert "Bundler" in detected
+
+
+
+def test_detect_languages_from_source_extensions_without_manifests(tmp_path: Path) -> None:
+    for filename in (
+        "main.rs",
+        "app.tsx",
+        "server.go",
+        "Program.cs",
+        "contract.sol",
+        "script.lua",
+        "query.sql",
+        "Main.kt",
+        "index.html",
+    ):
+        (tmp_path / filename).touch()
+
+    detected = _detect_languages(tmp_path)
+
+    assert {"Rust", "TypeScript", "Go", "C# / .NET", "Solidity",
+            "Lua", "SQL", "Kotlin", "HTML"} <= set(detected)
+
+
+def test_detect_languages_skips_vendor_and_build_directories(tmp_path: Path) -> None:
+    (tmp_path / "node_modules" / "vendor").mkdir(parents=True)
+    (tmp_path / "node_modules" / "vendor" / "fake.rs").touch()
+    (tmp_path / "src").mkdir()
+    (tmp_path / "src" / "main.rs").touch()
+
+    detected = _detect_languages(tmp_path)
+
+    assert "Rust" in detected
