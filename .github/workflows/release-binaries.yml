@@ -1,4 +1,5 @@
 name: Build Cross-Platform Binaries
+# Rebuild binaries after the Windows remote Doctor URL fix.
 
 on:
   workflow_dispatch:
