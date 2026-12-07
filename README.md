@@ -163,7 +163,8 @@ Run `devaid --help` to see the commands available in your installed version. Com
 | `devaid license report --output FILE` | Export license findings as JSON. |
 | `devaid license check PATH` | Check licenses against a `.devaid.toml` policy. |
 | `devaid intelligence PATH --format table\|json` | Run the unified software intelligence analysis. |
-| `devaid doctor PATH` | Run the full set of local project diagnostics. |
+| `devaid doctor PATH` | Run the full set of diagnostics against a local project directory. |
+| `devaid doctor https://github.com/OWNER/REPOSITORY.git` | Clone a public HTTPS Git repository into a temporary directory and run the same project diagnostics. |
 | `devaid suggest PATH` | Recommend practical project setup improvements. |
 | `devaid test-doctor PATH` | Check test and CI readiness without running the test suite. |
 | `devaid git PATH` | Review Git repository state without changing it. |
@@ -201,7 +202,7 @@ Run `devaid --help` to see the commands available in your installed version. Com
 
 Snapshots are stored as local JSON files and contain relative paths, file sizes, and SHA-256 hashes, not file contents. Common secret files (such as `.env`, private keys, and credential files), version-control folders, virtual environments, caches, and dependency directories are excluded by default. Review the archive before sharing it. Restore requires a destination that does not already exist; DevAid never overwrites an existing project directory.
 
-Use `devaid COMMAND --help` for command-specific options.
+Remote Doctor requires Git to be installed and available on PATH. It currently accepts credential-free HTTPS clone URLs for public repositories. The clone is shallow, stored in a temporary directory, and removed after the report. Remote checks are static and read-only: DevAid does not run repository scripts, install dependencies, or upload source code. Machine-specific Environment diagnostics are omitted for remote scans.\n\nExample:\n\n```bash\ndevaid doctor https://github.com/owner/repository.git\n```\n\nUse `devaid COMMAND --help` for command-specific options.
 
 ## Install and run from source
 
