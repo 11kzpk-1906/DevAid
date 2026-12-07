@@ -86,3 +86,15 @@ def test_new_command_groups_are_available(tmp_path: Path) -> None:
     assert deps_result.exit_code == 0
     assert architecture_result.exit_code == 0
     assert license_result.exit_code == 0
+
+
+def test_code_intelligence_counts_multiple_language_sources(tmp_path: Path) -> None:
+    (tmp_path / "main.rs").write_text("fn main() {}\\n// TODO: review\\n", encoding="utf-8")
+    (tmp_path / "app.ts").write_text("export const app = true;\\n", encoding="utf-8")
+    (tmp_path / "README.md").write_text("not source code\\n", encoding="utf-8")
+
+    result = analyze_code(tmp_path)
+
+    assert result["sourceFiles"] == 2
+    assert result["totalLines"] == 3
+    assert len(result["todos"]) == 1
