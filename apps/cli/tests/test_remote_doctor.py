@@ -50,3 +50,21 @@ def test_clone_repository_reports_git_failure(tmp_path: Path) -> None:
         with pytest.raises(typer.Exit) as error:
             clone_repository("https://github.com/example/project.git", tmp_path / "clone")
     assert error.value.exit_code == 1
+
+
+def test_run_doctor_recognizes_remote_url_before_path_conversion() -> None:
+    from unittest.mock import patch
+
+    from devaid.diagnostics.doctor import run_doctor
+
+    url = "https://github.com/w0otdev/V-Notch.git"
+    with (
+        patch("devaid.diagnostics.doctor.clone_repository") as clone,
+        patch("devaid.diagnostics.doctor._run_checks") as checks,
+    ):
+        run_doctor(url)
+
+    clone.assert_called_once()
+    assert clone.call_args.args[0] == url
+    checks.assert_called_once()
+    assert checks.call_args.kwargs["remote"] is True
