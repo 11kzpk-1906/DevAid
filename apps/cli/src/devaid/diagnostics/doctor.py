@@ -1,5 +1,6 @@
 from collections.abc import Callable
 from pathlib import Path
+import tempfile
 
 import typer
 from rich.console import Console
@@ -25,22 +26,46 @@ from devaid.diagnostics.security_code import check_security_code
 from devaid.diagnostics.suggestions import show_suggestions
 from devaid.diagnostics.tests_readiness import test_doctor
 from devaid.diagnostics.workflows import workflow_doctor
+from devaid.remote import clone_repository, validate_clone_url
 from devaid.settings import load_skipped_checks
 
 console = Console()
 
 
 def run_doctor(path: Path) -> None:
-    """Run all offline project checks and provide prioritized next steps."""
+    """Run all project checks locally or against a temporary remote clone."""
+    raw_path = str(path)
+    is_remote = raw_path.startswith("https://")
+    if is_remote:
+        try:
+            clone_url = validate_clone_url(raw_path)
+        except ValueError as error:
+            console.print(f"[bold red]Invalid Git URL:[/bold red] {error}")
+            raise typer.Exit(code=1) from error
+
+        with tempfile.TemporaryDirectory(prefix="devaid-remote-") as temporary:
+            root = Path(temporary) / "repository"
+            console.print("[cyan]Cloning remote repository for read-only analysis...[/cyan]")
+            clone_repository(clone_url, root)
+            _run_checks(root, remote=True)
+        console.print("[dim]Temporary repository removed.[/dim]")
+        return
+
+    _run_checks(path, remote=False)
+
+
+def _run_checks(path: Path, *, remote: bool) -> None:
+    """Run the shared Doctor checks against a project directory."""
     if not path.exists() or not path.is_dir():
         console.print("[bold red]Error:[/bold red] Invalid project directory.")
         raise typer.Exit(code=1)
 
     root = path.resolve()
+    source_label = "Remote repository" if remote else "Local project"
     console.print(Rule(f"[bold cyan]DevAid Full Doctor — {root.name}[/bold cyan]"))
     console.print(
-        "[dim]Running local diagnostics. Checks are read-only; no files are changed "
-        "and no project source is uploaded.[/dim]\n"
+        f"[dim]Source: {source_label}. Checks are read-only; repository code is never "
+        "executed and no project source is uploaded.[/dim]\n"
     )
 
     checks: tuple[tuple[str, str, Callable[[], None]], ...] = (
@@ -62,8 +87,12 @@ def run_doctor(path: Path) -> None:
         ("packages", "Package manager consistency", lambda: package_doctor(root)),
         ("python", "Python project conventions", lambda: python_doctor(root)),
         ("javascript", "JavaScript project conventions", lambda: javascript_doctor(root)),
-        ("environment", "Environment", check_environment),
     )
+
+    # Environment diagnostics describe the machine running DevAid, not a remote
+    # repository. Keep them local-only so remote reports never inspect host state.
+    if not remote:
+        checks = (*checks, ("environment", "Environment", check_environment))
 
     try:
         skipped = load_skipped_checks(root)
@@ -82,7 +111,7 @@ def run_doctor(path: Path) -> None:
     completed = 0
     for index, (_, label, check) in enumerate(active_checks, start=1):
         console.print(Rule(f"[bold]{index}/{len(active_checks)} · {label}[/bold]"))
-        check()  # All registered diagnostics are normalized to a no-argument callable.
+        check()
         completed += 1
 
     console.print(Rule("[bold cyan]Prioritized fix suggestions[/bold cyan]"))
