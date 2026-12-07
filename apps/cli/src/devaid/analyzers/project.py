@@ -91,11 +91,84 @@ def _detect_package_managers(path: Path) -> list[str]:
     ]
 
 
+# Source extensions provide language detection even when a project has no
+# conventional manifest (for example, a single-file script or a static site).
+_SOURCE_LANGUAGE_EXTENSIONS: dict[str, tuple[str, ...]] = {
+    "Python": (".py", ".pyw", ".pyi"),
+    "JavaScript": (".js", ".jsx", ".mjs", ".cjs"),
+    "TypeScript": (".ts", ".tsx", ".mts", ".cts"),
+    "Java": (".java",),
+    "Kotlin": (".kt", ".kts"),
+    "Scala": (".scala", ".sc"),
+    "Groovy": (".groovy", ".gradle"),
+    "C": (".c", ".h"),
+    "C++": (".cc", ".cpp", ".cxx", ".hpp", ".hh", ".hxx"),
+    "C# / .NET": (".cs", ".fs", ".fsx", ".vb"),
+    "Go": (".go",),
+    "Rust": (".rs",),
+    "PHP": (".php", ".phtml"),
+    "Ruby": (".rb", ".rake"),
+    "Swift": (".swift",),
+    "Objective-C": (".m", ".mm"),
+    "Dart": (".dart",),
+    "Elixir": (".ex", ".exs"),
+    "Erlang": (".erl", ".hrl"),
+    "Clojure": (".clj", ".cljs", ".cljc", ".edn"),
+    "Haskell": (".hs", ".lhs"),
+    "OCaml": (".ml", ".mli"),
+    "F#": (".fs", ".fsi"),
+    "Visual Basic": (".vb",),
+    "R": (".r", ".R"),
+    "Julia": (".jl",),
+    "Lua": (".lua",),
+    "Perl": (".pl", ".pm"),
+    "PowerShell": (".ps1", ".psm1", ".psd1"),
+    "Shell": (".sh", ".bash", ".zsh", ".fish"),
+    "Batch": (".bat", ".cmd"),
+    "SQL": (".sql",),
+    "HTML": (".html", ".htm"),
+    "CSS": (".css", ".scss", ".sass", ".less"),
+    "Svelte": (".svelte",),
+    "Vue": (".vue",),
+    "Astro": (".astro",),
+    "XML": (".xml", ".xsl", ".xslt"),
+    "YAML": (".yaml", ".yml"),
+    "JSON": (".json", ".jsonc"),
+    "Markdown": (".md", ".mdx"),
+    "Solidity": (".sol",),
+    "Move": (".move",),
+    "GDScript": (".gd",),
+    "Zig": (".zig",),
+    "Nim": (".nim",),
+    "Crystal": (".cr",),
+    "D": (".d",),
+    "Fortran": (".f", ".for", ".f90", ".f95"),
+    "COBOL": (".cob", ".cbl"),
+    "Assembly": (".asm", ".s"),
+    "V": (".v",),
+    "Verilog": (".v", ".sv"),
+    "SystemVerilog": (".sv",),
+    "VHDL": (".vhd", ".vhdl"),
+    "Prolog": (".pl", ".pro"),
+    "Scheme": (".scm", ".ss"),
+    "Racket": (".rkt",),
+    "Lisp": (".lisp", ".lsp"),
+    "Tcl": (".tcl",),
+    "Awk": (".awk",),
+    "Puppet": (".pp",),
+    "Terraform": (".tf", ".tfvars"),
+    "HCL": (".hcl",),
+    "Bash": (".bash",),
+    "Make": (".mk",),
+    "Dockerfile": (".dockerfile",),
+}
+
+
 def _detect_languages(path: Path) -> list[str]:
-    """Detect languages from common project manifest and source markers."""
+    """Detect project languages from manifests and source-file extensions."""
     markers = {
-        "Python": ["pyproject.toml", "requirements.txt", "setup.py"],
-        "Node.js": ["package.json"],
+        "Python": ["pyproject.toml", "requirements.txt", "setup.py", "Pipfile"],
+        "JavaScript": ["package.json"],
         "Rust": ["Cargo.toml"],
         "Go": ["go.mod"],
         "Java": ["pom.xml", "build.gradle", "build.gradle.kts"],
@@ -108,13 +181,25 @@ def _detect_languages(path: Path) -> list[str]:
         "C# / .NET": ["*.csproj", "*.sln"],
         "C / C++": ["CMakeLists.txt", "Makefile"],
     }
-
-    return [
+    detected = {
         language
         for language, files in markers.items()
         if any((path / file).exists() for file in files)
         or any(any(path.glob(file)) for file in files if "*" in file)
-    ]
+    }
+
+    skipped = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build"}
+    for source in path.rglob("*"):
+        if not source.is_file() or any(part in skipped for part in source.parts):
+            continue
+        suffix = source.suffix
+        for language, extensions in _SOURCE_LANGUAGE_EXTENSIONS.items():
+            if suffix in extensions:
+                detected.add(language)
+    # C# and F# source files are both .NET ecosystem indicators.
+    if "F#" in detected:
+        detected.add("C# / .NET")
+    return sorted(detected)
 
 
 def analyze_project(path: Path) -> None:
