@@ -1,4 +1,4 @@
-# Changelog
+## Unreleased\n\n### Added\n- Expanded source-language recognition across mainstream, domain-specific, scientific, infrastructure, query, hardware-description, and legacy language ecosystems.\n- Added language detection to the full `devaid doctor` report for both local and remote repository scans.\n- Kept detection static and read-only; repositories are never executed.\n\n# Changelog
 
 All notable changes to DevAid are documented here.
 
