@@ -6,6 +6,7 @@ import typer
 from rich.console import Console
 from rich.rule import Rule
 
+from devaid.analyzers.project import analyze_project
 from devaid.diagnostics.accessibility import accessibility_doctor
 from devaid.diagnostics.audit import project_audit
 from devaid.diagnostics.config import check_config
@@ -17,7 +18,6 @@ from devaid.diagnostics.environment import check_environment
 from devaid.diagnostics.git import git_doctor
 from devaid.diagnostics.health import health_check
 from devaid.diagnostics.javascript import javascript_doctor
-from devaid.analyzers.project import analyze_project
 from devaid.diagnostics.package_manager import package_doctor
 from devaid.diagnostics.performance import performance_doctor
 from devaid.diagnostics.python_project import python_doctor
