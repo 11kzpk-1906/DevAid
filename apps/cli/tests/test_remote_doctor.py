@@ -3,7 +3,6 @@ from unittest.mock import patch
 
 import pytest
 import typer
-
 from devaid.remote import clone_repository, validate_clone_url
 
 
