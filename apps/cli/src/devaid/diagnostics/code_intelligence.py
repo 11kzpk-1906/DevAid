@@ -7,7 +7,21 @@ from collections.abc import Iterable
 from pathlib import Path
 
 SKIPPED = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build"}
-SOURCE_SUFFIXES = {".py", ".js", ".jsx", ".ts", ".tsx", ".java", ".go", ".rs", ".c", ".cpp"}
+SOURCE_SUFFIXES = {
+    ".py", ".pyw", ".pyi", ".js", ".jsx", ".mjs", ".cjs", ".ts", ".tsx",
+    ".mts", ".cts", ".java", ".kt", ".kts", ".scala", ".sc", ".groovy",
+    ".c", ".h", ".cc", ".cpp", ".cxx", ".hpp", ".hh", ".hxx", ".cs",
+    ".fs", ".fsx", ".vb", ".go", ".rs", ".php", ".phtml", ".rb", ".rake",
+    ".swift", ".m", ".mm", ".dart", ".ex", ".exs", ".erl", ".hrl",
+    ".clj", ".cljs", ".cljc", ".hs", ".lhs", ".ml", ".mli", ".r", ".jl",
+    ".lua", ".pl", ".pm", ".ps1", ".psm1", ".psd1", ".sh", ".bash",
+    ".zsh", ".fish", ".bat", ".cmd", ".sql", ".html", ".htm", ".css",
+    ".scss", ".sass", ".less", ".svelte", ".vue", ".astro", ".xml",
+    ".xsl", ".xslt", ".sol", ".move", ".gd", ".zig", ".nim", ".cr",
+    ".d", ".f", ".for", ".f90", ".f95", ".cob", ".cbl", ".asm", ".s",
+    ".sv", ".vhd", ".vhdl", ".pro", ".scm", ".ss", ".rkt", ".lisp",
+    ".lsp", ".tcl", ".awk", ".pp", ".tf", ".tfvars", ".hcl",
+}
 
 
 def _source_files(root: Path) -> Iterable[Path]:
