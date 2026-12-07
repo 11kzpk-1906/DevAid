@@ -146,7 +146,7 @@ Run `devaid --help` to see the commands available in your installed version. Com
 | `devaid snapshot --path PATH --output FILE` | Capture a local project snapshot with file sizes and SHA-256 hashes. |
 | `devaid snapshot-compare BEFORE AFTER` | Compare snapshots and list added, modified, deleted, and unchanged files. |
 | `devaid explain` | Explain supported programming errors and suggest troubleshooting steps. |
-| `devaid analyze PATH` | Identify project languages, frameworks, and package managers. |
+| `devaid analyze PATH` | Identify a broad range of project languages, frameworks, and package managers. |
 | `devaid deps PATH` | Inspect dependency manifests offline. |
 | `devaid deps-outdated PATH` | Review unpinned or unbounded dependency declarations. |
 | `devaid deps-unused PATH` | Heuristically identify potentially unused dependencies. |
@@ -268,7 +268,7 @@ These checks are heuristic, do not execute project code, and may produce false p
 - **Development tooling:** uv, Ruff, and pytest
 - **Browser utilities:** HTML, CSS, and JavaScript
 
-The CLI recognizes project markers for Python, Node.js, Rust, Go, Java, Kotlin, PHP, Ruby, Dart, Swift, Elixir, C#/.NET, and C/C++. Package-manager detection covers common ecosystems and their manifest or lock files. Detection is based on project files and manifest text; mixed-language projects may be identified as using multiple languages.
+The CLI detects a broad range of programming, scripting, query, markup, infrastructure, scientific, hardware-description, and legacy language files using manifests and source-file extensions. Mixed-language repositories are reported as such. This is language and ecosystem identification, not a promise of a dedicated deep static analyzer or compiler for every language; language-specific diagnostics remain explicitly scoped in each command.
 
 ## Custom diagnostic configuration
 

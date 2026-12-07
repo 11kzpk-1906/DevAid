@@ -68,3 +68,39 @@ def test_detect_languages_skips_vendor_and_build_directories(tmp_path: Path) -> 
     detected = _detect_languages(tmp_path)
 
     assert "Rust" in detected
+
+
+
+def test_detects_extended_language_catalog_from_source_extensions(tmp_path: Path) -> None:
+    for filename in (
+        "service.abap",
+        "main.adb",
+        "proof.agda",
+        "trigger.cls",
+        "kernel.cu",
+        "schema.graphql",
+        "tool.nix",
+        "quantum.qs",
+        "module.raku",
+        "query.xq",
+        "shader.glsl",
+        "automation.robot",
+    ):
+        (tmp_path / filename).touch()
+
+    detected = set(_detect_languages(tmp_path))
+
+    assert {
+        "ABAP",
+        "Ada",
+        "Agda",
+        "Apex",
+        "CUDA",
+        "GraphQL",
+        "Nix",
+        "Q#",
+        "Raku",
+        "XQuery",
+        "GLSL",
+        "Robot Framework",
+    } <= detected

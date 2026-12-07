@@ -89,8 +89,8 @@ def test_new_command_groups_are_available(tmp_path: Path) -> None:
 
 
 def test_code_intelligence_counts_multiple_language_sources(tmp_path: Path) -> None:
-    (tmp_path / "main.rs").write_text("fn main() {}\\n// TODO: review\\n", encoding="utf-8")
-    (tmp_path / "app.ts").write_text("export const app = true;\\n", encoding="utf-8")
+    (tmp_path / "main.rs").write_text("fn main() {}\n// TODO: review\n", encoding="utf-8")
+    (tmp_path / "app.ts").write_text("export const app = true;\n", encoding="utf-8")
     (tmp_path / "README.md").write_text("not source code\\n", encoding="utf-8")
 
     result = analyze_code(tmp_path)

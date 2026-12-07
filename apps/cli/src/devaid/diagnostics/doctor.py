@@ -6,6 +6,7 @@ import typer
 from rich.console import Console
 from rich.rule import Rule
 
+from devaid.analyzers.project import analyze_project
 from devaid.diagnostics.accessibility import accessibility_doctor
 from devaid.diagnostics.audit import project_audit
 from devaid.diagnostics.config import check_config
@@ -89,6 +90,7 @@ def _run_checks(path: Path, *, remote: bool) -> None:
         ("packages", "Package manager consistency", lambda: package_doctor(root)),
         ("python", "Python project conventions", lambda: python_doctor(root)),
         ("javascript", "JavaScript project conventions", lambda: javascript_doctor(root)),
+        ("languages", "Programming language detection", lambda: analyze_project(root)),
     )
 
     # Environment diagnostics describe the machine running DevAid, not a remote
