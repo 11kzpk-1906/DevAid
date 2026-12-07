@@ -17,6 +17,7 @@ from devaid.diagnostics.environment import check_environment
 from devaid.diagnostics.git import git_doctor
 from devaid.diagnostics.health import health_check
 from devaid.diagnostics.javascript import javascript_doctor
+from devaid.analyzers.project import analyze_project
 from devaid.diagnostics.package_manager import package_doctor
 from devaid.diagnostics.performance import performance_doctor
 from devaid.diagnostics.python_project import python_doctor
@@ -89,6 +90,7 @@ def _run_checks(path: Path, *, remote: bool) -> None:
         ("packages", "Package manager consistency", lambda: package_doctor(root)),
         ("python", "Python project conventions", lambda: python_doctor(root)),
         ("javascript", "JavaScript project conventions", lambda: javascript_doctor(root)),
+        ("languages", "Programming language detection", lambda: analyze_project(root)),
     )
 
     # Environment diagnostics describe the machine running DevAid, not a remote
