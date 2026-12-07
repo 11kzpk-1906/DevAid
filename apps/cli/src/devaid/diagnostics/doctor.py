@@ -1,6 +1,6 @@
+import tempfile
 from collections.abc import Callable
 from pathlib import Path
-import tempfile
 
 import typer
 from rich.console import Console
