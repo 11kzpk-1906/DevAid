@@ -2,11 +2,27 @@ from __future__ import annotations
 
 import ast
 from pathlib import Path
+from typing import TypedDict
 
 SKIPPED_DIRECTORIES = {
     ".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build",
     ".tox", ".mypy_cache", ".pytest_cache",
 }
+
+
+class DeadCodeFinding(TypedDict):
+    name: str
+    kind: str
+    path: str
+    line: int
+    confidence: str
+
+
+class DeadCodeReport(TypedDict):
+    project: str
+    scannedFiles: int
+    potentialUnused: list[DeadCodeFinding]
+    notice: str
 
 
 def _python_files(root: Path) -> list[Path]:
@@ -17,7 +33,7 @@ def _python_files(root: Path) -> list[Path]:
     return files
 
 
-def analyze_dead_code(root: Path) -> dict[str, object]:
+def analyze_dead_code(root: Path) -> DeadCodeReport:
     """Find potentially unused private module-level Python definitions.
 
     This is a conservative static heuristic: public names and class methods are
@@ -44,6 +60,13 @@ def analyze_dead_code(root: Path) -> dict[str, object]:
         for node in ast.walk(tree):
             if isinstance(node, ast.Name) and isinstance(node.ctx, ast.Load):
                 loaded_names.add(node.id)
+            elif isinstance(node, ast.Attribute):
+                loaded_names.add(node.attr)
+            elif isinstance(node, ast.ImportFrom):
+                loaded_names.update(alias.name for alias in node.names)
+            elif isinstance(node, ast.Import):
+                loaded_names.update(alias.name.split(".")[0] for alias in node.names)
+
             if (
                 isinstance(node, (ast.Assign, ast.AnnAssign))
                 and any(
@@ -56,11 +79,11 @@ def analyze_dead_code(root: Path) -> dict[str, object]:
                 value = node.value
                 if isinstance(value, (ast.List, ast.Tuple, ast.Set)):
                     exported_names.update(
-                        item.value for item in value.elts if isinstance(item, ast.Constant)
-                        and isinstance(item.value, str)
+                        item.value for item in value.elts
+                        if isinstance(item, ast.Constant) and isinstance(item.value, str)
                     )
 
-    findings: list[dict[str, object]] = []
+    findings: list[DeadCodeFinding] = []
     for file, tree in parsed:
         relative = file.relative_to(root).as_posix()
         for node in tree.body:
@@ -79,7 +102,7 @@ def analyze_dead_code(root: Path) -> dict[str, object]:
                     "confidence": "review",
                 })
 
-    findings.sort(key=lambda item: (str(item["path"]), int(item["line"]), str(item["name"])))
+    findings.sort(key=lambda item: (item["path"], item["line"], item["name"]))
     return {
         "project": root.name,
         "scannedFiles": scanned_files,
