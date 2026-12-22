@@ -671,9 +671,16 @@ def dashboard(path: Path = Path(".")) -> None:
         console.print("[bold red]Error:[/bold red] Invalid project directory.")
         raise typer.Exit(code=1)
 
-    choices = ["analyze", "doctor", "security", "docker", "workflows", "quit"]
+    choices = [
+        "analyze", "doctor", "intelligence", "code", "audit", "architecture",
+        "security", "docker", "workflows", "report", "migration", "plugins", "quit",
+    ]
     console.print("[bold cyan]DevAid interactive dashboard[/bold cyan]")
     console.print(f"Project: {path.resolve()}")
+    console.print(
+        "[dim]Tasks: analyze, doctor, intelligence, code, audit, architecture, "
+        "security, docker, workflows, report, migration, plugins[/dim]"
+    )
     while True:
         choice = Prompt.ask(
             "Choose a task",
@@ -687,12 +694,26 @@ def dashboard(path: Path = Path(".")) -> None:
             analyze_project(path)
         elif choice == "doctor":
             run_doctor(path)
+        elif choice == "intelligence":
+            intelligence_command(path)
+        elif choice == "code":
+            code_analyze(path)
+        elif choice == "audit":
+            project_audit(path)
+        elif choice == "architecture":
+            architecture_analyze(path)
         elif choice == "security":
             check_security(path)
         elif choice == "docker":
             docker_doctor(path)
         elif choice == "workflows":
             workflow_doctor(path)
+        elif choice == "report":
+            report(path)
+        elif choice == "migration":
+            migrate_analyze(path)
+        elif choice == "plugins":
+            list_plugins()
 
 
 @app.command(name="plugins")
