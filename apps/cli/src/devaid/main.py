@@ -19,6 +19,7 @@ from devaid.diagnostics.accessibility import accessibility_doctor
 from devaid.diagnostics.audit import project_audit
 from devaid.diagnostics.architecture import analyze_architecture
 from devaid.diagnostics.code_intelligence import analyze_code
+from devaid.diagnostics.dead_code import analyze_dead_code
 from devaid.diagnostics.intelligence import calculate_project_intelligence
 from devaid.diagnostics.migration import analyze_migration
 from devaid.diagnostics.api import inspect_api
@@ -334,6 +335,34 @@ def code_duplicates(path: Path = DEFAULT_PATH_ARGUMENT) -> None:
     for group in result["duplicateGroups"]:
         table.add_row("\n".join(group["files"]))
     console.print(table)
+
+
+@code_app.command(name="dead")
+def code_dead(path: Path = DEFAULT_PATH_ARGUMENT) -> None:
+    """Find potentially unused private module-level Python definitions."""
+    try:
+        result = analyze_dead_code(path)
+    except ValueError as error:
+        raise typer.BadParameter(str(error)) from error
+
+    table = Table(title=f"DevAid Potential Dead Code — {result['project']}")
+    table.add_column("Kind")
+    table.add_column("Name")
+    table.add_column("File")
+    table.add_column("Line")
+    for item in result["potentialUnused"]:
+        table.add_row(
+            str(item["kind"]),
+            str(item["name"]),
+            str(item["path"]),
+            str(item["line"]),
+        )
+    console.print(table)
+    console.print(
+        f"Potentially unused definitions: {len(result['potentialUnused'])} "
+        f"across {result['scannedFiles']} scanned Python file(s)."
+    )
+    console.print(f"[dim]{result['notice']}[/dim]")
 
 
 @code_app.command(name="maintainability")
