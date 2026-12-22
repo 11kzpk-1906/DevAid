@@ -154,6 +154,7 @@ Run `devaid --help` to see the commands available in your installed version. Com
 | `devaid deps-health PATH` | Generate an offline dependency health score. |
 | `devaid code analyze PATH` | Analyze complexity, duplication, TODO debt, large files, and maintainability. |
 | `devaid code complexity PATH` | List highly complex Python functions. |
+| `devaid code dead PATH` | Find potentially unused private module-level Python definitions. |
 | `devaid code duplicates PATH` | Identify potentially duplicated source files. |
 | `devaid code maintainability PATH` | Print an estimated maintainability score. |
 | `devaid architecture analyze PATH` | Identify entry points and module relationships. |
