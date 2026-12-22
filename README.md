@@ -198,7 +198,7 @@ Run `devaid --help` to see the commands available in your installed version. Com
 | `devaid audit PATH` | Find common developer problems and show practical solutions. |
 | `devaid plugins` | List installed analyzer plugins without importing plugin code. |
 | `devaid plugin-run NAME PATH` | Explicitly load and run one installed analyzer plugin. |
-| `devaid dashboard PATH` | Open an interactive terminal menu for common diagnostics. |
+| `devaid dashboard PATH` | Interactive menu for project intelligence, code analysis, audit, architecture, security, reports, migration, and plugins. |
 | `devaid config-init PATH` | Create a starter `.devaid.toml` diagnostic profile. |
 
 Snapshots are stored as local JSON files and contain relative paths, file sizes, and SHA-256 hashes, not file contents. Common secret files (such as `.env`, private keys, and credential files), version-control folders, virtual environments, caches, and dependency directories are excluded by default. Review the archive before sharing it. Restore requires a destination that does not already exist; DevAid never overwrites an existing project directory.
