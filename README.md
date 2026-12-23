@@ -49,7 +49,7 @@ DevAid is designed around three principles:
 | --- | --- |
 | **Project health** | Inspect project structure, languages, frameworks, dependencies, configuration, documentation, and environment setup. |
 | **Security hygiene** | Find likely exposed secrets, review risky source patterns, inspect CI/container settings, and calculate a security posture score. |
-| **Testing & delivery** | Check test readiness, review release metadata, inspect deployment configuration, and generate diagnostic reports. |
+| **Testing & delivery** | Detect common Python, JavaScript/TypeScript, Go, and Rust test files; check test readiness, review release metadata, inspect deployment configuration, and generate diagnostic reports. |
 | **Project safety nets** | Create and verify ZIP backups, restore into a new directory, and compare file-hash snapshots. |
 | **Developer utilities** | Explore Git state, inspect APIs, generate SBOMs, review licenses, and export SARIF. |
 | **Browser toolkit** | Use static utilities for JSON, YAML, regex, text diffs, Docker, GitHub workflows, README quality, and more. |

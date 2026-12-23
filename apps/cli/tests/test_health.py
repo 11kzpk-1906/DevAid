@@ -44,3 +44,46 @@ def test_health_rejects_invalid_directory(tmp_path: Path) -> None:
 
     assert result.exit_code == 1
     assert "Invalid project directory" in result.output
+
+
+
+def test_health_detects_javascript_and_typescript_tests(tmp_path: Path) -> None:
+    (tmp_path / "package.json").write_text('{"scripts": {"test": "vitest"}}', encoding="utf-8")
+    source = tmp_path / "src" / "components"
+    source.mkdir(parents=True)
+    (source / "Button.test.tsx").write_text("test('button', () => {})", encoding="utf-8")
+
+    from devaid.diagnostics.health import _has_tests
+
+    assert _has_tests(tmp_path)
+
+
+def test_health_detects_go_tests(tmp_path: Path) -> None:
+    (tmp_path / "go.mod").write_text("module example.com/demo\n", encoding="utf-8")
+    (tmp_path / "pkg").mkdir()
+    (tmp_path / "pkg" / "main_test.go").write_text("package pkg\n", encoding="utf-8")
+
+    from devaid.diagnostics.health import _has_tests
+
+    assert _has_tests(tmp_path)
+
+
+def test_health_detects_rust_integration_tests(tmp_path: Path) -> None:
+    (tmp_path / "Cargo.toml").write_text("[package]\nname='demo'\n", encoding="utf-8")
+    tests_dir = tmp_path / "tests"
+    tests_dir.mkdir()
+    (tests_dir / "integration.rs").write_text("#[test] fn works() {}\n", encoding="utf-8")
+
+    from devaid.diagnostics.health import _has_tests
+
+    assert _has_tests(tmp_path)
+
+
+def test_health_ignores_generated_test_files(tmp_path: Path) -> None:
+    generated = tmp_path / "node_modules" / "example"
+    generated.mkdir(parents=True)
+    (generated / "fake.test.js").write_text("test('fake', () => {})", encoding="utf-8")
+
+    from devaid.diagnostics.health import _has_tests
+
+    assert not _has_tests(tmp_path)
