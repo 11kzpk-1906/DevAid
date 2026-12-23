@@ -21,7 +21,15 @@ def test_dashboard_exposes_project_intelligence_tools(
     monkeypatch.setattr(main, "project_audit", lambda path: calls.append("audit"))
     monkeypatch.setattr(main, "architecture_analyze", lambda path: calls.append("architecture"))
     monkeypatch.setattr(main, "report", lambda path: calls.append("report"))
-    monkeypatch.setattr(main, "migrate_analyze", lambda path: calls.append("migration"))
+    migration_targets: list[str | None] = []
+    monkeypatch.setattr(
+        main,
+        "migrate_analyze",
+        lambda path, target=None: (
+            calls.append("migration"),
+            migration_targets.append(target),
+        ),
+    )
     monkeypatch.setattr(main, "list_plugins", lambda: calls.append("plugins"))
 
     result = runner.invoke(main.app, ["dashboard", str(tmp_path)])
@@ -31,5 +39,6 @@ def test_dashboard_exposes_project_intelligence_tools(
         "intelligence", "code", "audit", "architecture",
         "report", "migration", "plugins",
     ]
+    assert migration_targets == [None]
     assert "DevAid interactive dashboard" in result.output
     assert "Dashboard closed." in result.output
