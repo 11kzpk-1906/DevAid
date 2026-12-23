@@ -28,6 +28,14 @@ def test_full_doctor_runs_all_local_checks(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
+    (tmp_path / "CHANGELOG.md").write_text("## Unreleased\\n", encoding="utf-8")
+    (tmp_path / "openapi.json").write_text(
+        '{"openapi":"3.1.0","info":{"title":"Sample","version":"1"},"paths":{"/health":{"get":{"responses":{"200":{"description":"OK"}}}}}}',
+        encoding="utf-8",
+    )
+    (tmp_path / ".env.example").write_text("APP_MODE=\\n", encoding="utf-8")
+    (tmp_path / "app.py").write_text('import os\\nos.getenv("APP_MODE")\\n', encoding="utf-8")
+
     result = runner.invoke(app, ["doctor", str(tmp_path)])
 
     assert result.exit_code == 0
@@ -50,8 +58,8 @@ def test_full_doctor_runs_all_local_checks(tmp_path: Path) -> None:
     assert "JavaScript Doctor" in result.output
     assert "Markdown Link Check" in result.output
     assert "Changelog Doctor" in result.output
-    assert "OpenAPI Doctor" in result.output or "No OpenAPI/Swagger JSON documents found" in result.output
-    assert "Environment Template" in result.output or "No .env.example" in result.output
+    assert "OpenAPI Doctor" in result.output
+    assert "Environment Template Doctor" in result.output
     assert "Full Doctor complete" in result.output
     assert "Final summary:" in result.output
     assert "24/24 diagnostic reports completed" in " ".join(result.output.split())
