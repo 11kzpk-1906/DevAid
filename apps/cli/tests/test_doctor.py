@@ -28,7 +28,7 @@ def test_full_doctor_runs_all_local_checks(tmp_path: Path) -> None:
         encoding="utf-8",
     )
 
-    (tmp_path / "CHANGELOG.md").write_text("## Unreleased\\n", encoding="utf-8")
+    (tmp_path / "CHANGELOG.md").write_text("## Unreleased\n", encoding="utf-8")
     (tmp_path / "openapi.json").write_text(
         '{
             "openapi": "3.1.0",
@@ -37,8 +37,8 @@ def test_full_doctor_runs_all_local_checks(tmp_path: Path) -> None:
         }',
         encoding="utf-8",
     )
-    (tmp_path / ".env.example").write_text("APP_MODE=\\n", encoding="utf-8")
-    (tmp_path / "app.py").write_text('import os\\nos.getenv("APP_MODE")\\n', encoding="utf-8")
+    (tmp_path / ".env.example").write_text("APP_MODE=\n", encoding="utf-8")
+    (tmp_path / "app.py").write_text('import os\nos.getenv("APP_MODE")\n', encoding="utf-8")
 
     result = runner.invoke(app, ["doctor", str(tmp_path)])
 
