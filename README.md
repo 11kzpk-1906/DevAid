@@ -1,7 +1,7 @@
 # DevAid
 
 <p align="center">
-  <img src="https://img.shields.io/badge/DevAid-v0.4.0-7257ff?style=for-the-badge&logo=python&logoColor=white" alt="DevAid v0.4.0" />
+  <img src="https://img.shields.io/badge/DevAid-v0.5.0-7257ff?style=for-the-badge&logo=python&logoColor=white" alt="DevAid v0.5.0" />
   <img src="https://img.shields.io/badge/Local--first-Privacy--minded-16a34a?style=for-the-badge" alt="Local first" />
 </p>
 
@@ -58,7 +58,7 @@ DevAid is designed around three principles:
 
 ### Download the latest release
 
-**Current project version: DevAid v0.4.0. The v0.4.0 release is planned for December 31, 2026 and is not published yet.**
+**Current project version: DevAid v0.5.0.** The v0.5.0 release is being prepared; the tagged release workflow will publish standalone archives and SHA-256 checksums on the [GitHub Releases page](https://github.com/11kzpk-1906/DevAid/releases).
 
 Download the archive that matches both your operating system and CPU architecture:
 
@@ -334,6 +334,10 @@ Developer projects may contain credentials, private source code, customer data, 
 - Treat findings as guidance to verify, not as a guarantee that a project is secure.
 
 Please do not include real credentials, access tokens, private keys, or confidential project data in issues or discussions.
+
+## Coming next: `devaid-module`
+
+A separate DevAid-related project, `devaid-module`, is quietly taking shape. We're sharing the name now; its scope and release details will be announced later.
 
 ## Roadmap
 

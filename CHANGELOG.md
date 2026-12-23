@@ -1,48 +1,41 @@
-## Unreleased
-
-### Added
-- Expanded project health test discovery to recognize Python, JavaScript/TypeScript, Go, and Rust test files while excluding common generated and dependency directories.
-- Reused cross-ecosystem test discovery in diagnostic history so its test-presence check and test-file count match project health.
-- Expanded the interactive dashboard with direct access to project intelligence, code analysis, project audit, architecture, report generation, migration review, and analyzer plugins.
-- Added `devaid code dead` to identify potentially unused private, module-level Python definitions with explicit heuristic limitations.
-- Expanded source-language recognition across mainstream, domain-specific, scientific, infrastructure, query, hardware-description, and legacy language ecosystems.
-- Added language detection to the full `devaid doctor` report for both local and remote repository scans.
-- Kept detection static and read-only; repositories are never executed.
-- Added `devaid links` to check local Markdown targets and heading anchors without network requests.
-- Added `devaid changelog-check` to validate Unreleased sections, release headings, duplicate versions, and escaped line breaks.
-- Added `devaid openapi` for dependency-free structural checks of OpenAPI 3.x and Swagger 2.0 JSON specifications.
-- Added `devaid env-template` to compare recognized source environment-variable references with template keys without reading `.env` values.
-- Integrated the four project-quality checks into Full Doctor and configurable skip profiles.
-
 # Changelog
 
 All notable changes to DevAid are documented here.
 
-## [0.6.0] - 2026-12-02
+## [Unreleased]
+
+## [0.5.0] - 2026-12-23
+
+### Added
+- Expanded project health and history test discovery to recognize Python, JavaScript/TypeScript, Go, and Rust test files while excluding common generated and dependency directories.
+- Added `devaid links` to check local Markdown targets and heading anchors without network requests.
+- Added `devaid changelog-check` to validate the Unreleased section, dated release headings, duplicate versions, and escaped newlines.
+- Added `devaid openapi` for dependency-free structural checks of OpenAPI 3.x and Swagger 2.0 JSON specifications.
+- Added `devaid env-template` to compare recognized source environment-variable references with template keys without reading real `.env` values.
+- Integrated the four new project-quality checks into Full Doctor, expanding it from 20 to 24 diagnostic reports.
+- Added matching `.devaid.toml` skip options for the four project-quality diagnostics.
+
+### Improved
+- Expanded the interactive dashboard with direct access to project intelligence, code analysis, project audit, architecture, report generation, migration review, and analyzer plugins.
+- Expanded source-language recognition and included language detection in local and remote Full Doctor reports.
+- Reused cross-ecosystem test discovery in diagnostic history so test-presence checks and test-file counts match project health.
+
+### Fixed
+- Restored proper Markdown line breaks in the changelog.
+- Corrected the Full Doctor OpenAPI test fixture so the test suite can collect on all supported platforms.
+
+## [0.4.0] - 2026-12-07
 
 ### Added
 - Unified `devaid intelligence` project analysis.
-- Dependency inventory subcommands for outdated declarations, unused-package
-  review, direct dependency graphs, and dependency health.
-- Code quality analysis for complexity, duplicates, TODO/FIXME markers,
-  maintainability, and unusually large source files.
-- Architecture analysis for entry points, module relationships, and circular
-  import candidates.
+- Dependency inventory subcommands for outdated declarations, unused-package review, direct dependency graphs, and dependency health.
+- Code quality analysis for complexity, duplication, TODO/FIXME markers, maintainability, and unusually large source files.
+- Architecture analysis for entry points, module relationships, and circular import candidates.
 - License scan, report, and policy-check subcommands.
 - HTML support in the diagnostic report exporter.
-
-## [0.5.0] - 2026-12-02
-
-### Added
-- A project problem-finder audit covering licensing, CI, tests, lockfiles,
-  contribution guidance, security policies, pull request templates,
-  environment-file hygiene, and TODO/FIXME debt.
+- A project problem-finder audit covering licensing, CI, tests, lockfiles, contribution guidance, security policies, pull request templates, environment-file hygiene, and TODO/FIXME debt.
 - A new `devaid audit` command with priority, impact, and solution output.
 - Project Audit integration in the Full Doctor workflow.
-
-## [0.4.0] - 2026-12-02
-
-### Added
 - A runnable static browser-tool development server and web build script.
 - Web source syntax checks in the project scripts and release tooling.
 
