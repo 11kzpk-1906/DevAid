@@ -21,8 +21,8 @@ DEPENDENCY_MANIFESTS = (
 TEST_DIRECTORIES = ("tests", "test")
 
 
-def _has_tests(path: Path) -> bool:
-    """Return whether common Python, JavaScript, TypeScript, Go, or Rust tests exist."""
+def find_test_files(path: Path) -> list[Path]:
+    """Return recognized test files across common ecosystems, excluding generated trees."""
     excluded = {
         ".git", ".hg", ".svn", ".venv", "venv", "env", "__pycache__",
         "node_modules", "vendor", "dist", "build", "target", ".tox",
@@ -33,6 +33,7 @@ def _has_tests(path: Path) -> bool:
         "*.test.js", "*.test.jsx", "*.test.ts", "*.test.tsx",
         "*.spec.js", "*.spec.jsx", "*.spec.ts", "*.spec.tsx",
     )
+    found: set[Path] = set()
     for current, directories, files in os.walk(path):
         directories[:] = [
             name for name in directories
@@ -41,17 +42,29 @@ def _has_tests(path: Path) -> bool:
         relative = Path(current).relative_to(path)
         names = set(files)
         if relative == Path(".") or relative.parts[0] in {"tests", "test"}:
-            if any(fnmatch(name, pattern) for name in names for pattern in python_patterns):
-                return True
-        if any(fnmatch(name, pattern) for name in names for pattern in web_patterns):
-            return True
-        if any(name.endswith("_test.go") for name in names):
-            return True
-        if relative.parts and relative.parts[0] == "tests" and any(
-            name.endswith(".rs") for name in names
-        ):
-            return True
-    return False
+            found.update(
+                Path(current) / name
+                for name in names
+                if any(fnmatch(name, pattern) for pattern in python_patterns)
+            )
+        found.update(
+            Path(current) / name
+            for name in names
+            if any(fnmatch(name, pattern) for pattern in web_patterns)
+        )
+        found.update(
+            Path(current) / name for name in names if name.endswith("_test.go")
+        )
+        if relative.parts and relative.parts[0] == "tests":
+            found.update(
+                Path(current) / name for name in names if name.endswith(".rs")
+            )
+    return sorted(found)
+
+
+def _has_tests(path: Path) -> bool:
+    """Return whether the project contains a recognized test file."""
+    return bool(find_test_files(path))
 
 
 def health_check(path: Path) -> None:

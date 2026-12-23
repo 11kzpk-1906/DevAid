@@ -22,6 +22,8 @@ from rich.console import Console
 from rich.prompt import Prompt
 from rich.table import Table
 
+from devaid.diagnostics.health import find_test_files
+
 console = Console()
 SKIP_DIRS = {".git", ".venv", "venv", "node_modules", "__pycache__", "dist", "build", ".tox"}
 MAX_FILE_BYTES = 1_000_000
@@ -461,6 +463,7 @@ def save_history(path: Path, output: Path, overwrite: bool = False) -> dict[str,
     if output.exists() and not overwrite:
         raise FileExistsError(f"refusing to overwrite {output}; pass --overwrite")
     files = list(_files(root))
+    test_files = find_test_files(root)
     secret_findings = scan_secrets(root)
     checks = {
         "readme": (root / "README.md").is_file(),
@@ -469,10 +472,7 @@ def save_history(path: Path, output: Path, overwrite: bool = False) -> dict[str,
             "pyproject.toml", "requirements.txt", "package.json",
             "Cargo.toml", "go.mod", "pom.xml", "build.gradle",
         )),
-        "tests": any(
-            "test" in item.name.lower()
-            for item in files
-        ),
+        "tests": bool(test_files),
         "ci": (root / ".github" / "workflows").is_dir()
         and any((root / ".github" / "workflows").glob("*.yml"))
         or (root / ".github" / "workflows").is_dir()
@@ -506,7 +506,7 @@ def save_history(path: Path, output: Path, overwrite: bool = False) -> dict[str,
         "metrics": {
             "filesScanned": len(files),
             "pythonFiles": sum(item.suffix == ".py" for item in files),
-            "testFiles": sum("test" in item.name.lower() for item in files),
+            "testFiles": len(test_files),
             "secretFindings": len(secret_findings),
         },
         "findings": findings,
