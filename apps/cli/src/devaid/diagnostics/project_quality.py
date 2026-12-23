@@ -255,6 +255,7 @@ def check_openapi(path: Path) -> None:
     table.add_column("Status")
     table.add_column("Details")
     total_issues = 0
+    detailed_issues: list[tuple[str, str]] = []
     for candidate in sorted(candidates):
         try:
             data = json.loads(candidate.read_text(encoding="utf-8"))
@@ -267,9 +268,15 @@ def check_openapi(path: Path) -> None:
             if candidate.parent == root
             else candidate.relative_to(root).as_posix()
         )
-        table.add_row(relative, "[green]PASS[/green]" if not issues else "[red]ERROR[/red]",
-                      "Structure looks valid" if not issues else "; ".join(issues))
+        detailed_issues.extend((relative, issue) for issue in issues)
+        table.add_row(
+            relative,
+            "[green]PASS[/green]" if not issues else "[red]ERROR[/red]",
+            "Structure looks valid" if not issues else f"{len(issues)} issue(s)",
+        )
     console.print(table)
+    for filename, issue in detailed_issues:
+        console.print(f"[red]• {filename}: {issue}[/red]")
     console.print(f"Specifications: {len(candidates)} • Issues: {total_issues}")
     console.print(
         "[dim]Structural JSON validation only; this is not a full OpenAPI schema validator.[/dim]"
