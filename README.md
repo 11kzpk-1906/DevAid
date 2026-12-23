@@ -193,7 +193,7 @@ Run `devaid --help` to see the commands available in your installed version. Com
 | `devaid licenses --path PATH` | Inventory declared dependency licenses without guessing. |
 | `devaid git-review --path PATH` | Review staged and unstaged Git changes read-only. |
 | `devaid coverage --path PATH` | Read existing coverage reports; `--run-tests` opts into executing pytest under coverage.py. |
-| `devaid history --path PATH` / `history-compare BEFORE AFTER` | Save and compare local health scores and metadata-only findings. |
+| `devaid history --path PATH` / `history-compare BEFORE AFTER` | Save and compare local health scores, metadata-only findings, and recognized test-file metrics. |
 | `devaid explore --path PATH` | Display a bounded project tree. |
 | `devaid audit PATH` | Find common developer problems and show practical solutions. |
 | `devaid plugins` | List installed analyzer plugins without importing plugin code. |
