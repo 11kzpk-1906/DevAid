@@ -1,3 +1,4 @@
+import os
 from pathlib import Path
 
 import typer
@@ -20,15 +21,44 @@ TEST_DIRECTORIES = ("tests", "test")
 
 
 def _has_tests(path: Path) -> bool:
-    """Return whether the project contains a recognizable test file."""
-    for directory_name in TEST_DIRECTORIES:
-        directory = path / directory_name
-        if directory.is_dir() and any(directory.rglob("test_*.py")):
+    """Return whether common Python, JavaScript, TypeScript, Go, or Rust tests exist."""
+    excluded = {
+        ".git", ".hg", ".svn", ".venv", "venv", "env", "__pycache__",
+        "node_modules", "vendor", "dist", "build", "target", ".tox",
+        ".mypy_cache", ".pytest_cache", ".next", ".turbo",
+    }
+    python_patterns = ("test_*.py", "*_test.py")
+    web_patterns = (
+        "*.test.js", "*.test.jsx", "*.test.ts", "*.test.tsx",
+        "*.spec.js", "*.spec.jsx", "*.spec.ts", "*.spec.tsx",
+    )
+    for current, directories, files in os.walk(path):
+        directories[:] = [
+            name for name in directories
+            if name not in excluded and not name.startswith(".")
+        ]
+        relative = Path(current).relative_to(path)
+        names = set(files)
+        if relative == Path(".") or relative.parts[0] in {"tests", "test"}:
+            if any(
+                name.startswith("test_") and name.endswith(".py")
+                or name.endswith("_test.py")
+                for name in names
+            ):
+                return True
+        if any(
+            name.endswith((".test.js", ".test.jsx", ".test.ts", ".test.tsx",
+                           ".spec.js", ".spec.jsx", ".spec.ts", ".spec.tsx"))
+            for name in names
+        ):
             return True
-        if directory.is_dir() and any(directory.rglob("*_test.py")):
+        if any(name.endswith("_test.go") for name in names):
             return True
-
-    return any(path.glob("test_*.py")) or any(path.glob("*_test.py"))
+        if relative.parts and relative.parts[0] == "tests" and any(
+            name.endswith(".rs") for name in names
+        ):
+            return True
+    return False
 
 
 def health_check(path: Path) -> None:
