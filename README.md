@@ -58,7 +58,7 @@ DevAid is designed around three principles:
 
 ### Download the latest release
 
-**Current project version: DevAid v0.5.0.** The latest published release remains available on the [GitHub Releases page](https://github.com/11kzpk-1906/DevAid/releases); the v0.5.0 draft and cross-platform archives are prepared through the release workflow.
+**Current project version: DevAid v0.5.0.** The v0.5.0 release is being prepared; the tagged release workflow will publish standalone archives and SHA-256 checksums on the [GitHub Releases page](https://github.com/11kzpk-1906/DevAid/releases).
 
 Download the archive that matches both your operating system and CPU architecture:
 
