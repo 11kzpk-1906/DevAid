@@ -49,7 +49,7 @@ DevAid is designed around three principles:
 | --- | --- |
 | **Project health** | Inspect project structure, languages, frameworks, dependencies, configuration, documentation, and environment setup. |
 | **Security hygiene** | Find likely exposed secrets, review risky source patterns, inspect CI/container settings, and calculate a security posture score. |
-| **Testing & delivery** | Detect common Python, JavaScript/TypeScript, Go, and Rust test files; check test readiness, review release metadata, inspect deployment configuration, and generate diagnostic reports. |
+| **Testing & delivery** | Detect common Python, JavaScript/TypeScript, Go, and Rust test files; check test readiness, review release metadata, inspect deployment configuration, validate Markdown links and changelog structure, and inspect OpenAPI contracts. |
 | **Project safety nets** | Create and verify ZIP backups, restore into a new directory, and compare file-hash snapshots. |
 | **Developer utilities** | Explore Git state, inspect APIs, generate SBOMs, review licenses, and export SARIF. |
 | **Browser toolkit** | Use static utilities for JSON, YAML, regex, text diffs, Docker, GitHub workflows, README quality, and more. |
@@ -177,7 +177,7 @@ Run `devaid --help` to see the commands available in your installed version. Com
 | `devaid config PATH` | Check common configuration and ignore-file hygiene. |
 | `devaid env` | Report local development environment information. |
 | `devaid api URL` | Send a read-only HTTP GET and inspect the response. |
-| `devaid docs PATH` | Check documentation file and section completeness. |
+| `devaid docs PATH` | Check documentation file and section completeness. |\n| `devaid links PATH` | Check local Markdown links, file targets, and heading anchors without network access. |\n| `devaid changelog-check PATH` | Validate Unreleased sections, dated release headings, duplicate versions, and escaped newlines. |\n| `devaid openapi PATH` | Structurally validate discovered OpenAPI 3.x / Swagger 2.0 JSON documents. |\n| `devaid env-template PATH` | Compare source-code environment-variable references with a template without reading `.env` values. |
 | `devaid security PATH` | Scan local project files for common secret and security hygiene issues. |
 | `devaid security-code PATH` | Scan Python and JavaScript/TypeScript source for selected risky coding patterns. |
 | `devaid security-score PATH` | Calculate a weighted, local security posture score with actionable findings. |
@@ -282,7 +282,7 @@ Example:
 skip = ["accessibility", "performance"]
 ```
 
-The full doctor validates the configuration before running. Supported skip keys include health, dependencies, configuration, deployment, documentation, security, tests, Git, release, performance, accessibility, workflows, Docker, packages, Python, JavaScript, and environment. Skipping a report does not change the underlying diagnostic rules.
+The full doctor validates the configuration before running. Supported skip keys include health, dependencies, configuration, deployment, documentation, security, tests, Git, release, performance, accessibility, workflows, Docker, packages, Python, JavaScript, environment, links, changelog, openapi, and env-template. Skipping a report does not change the underlying diagnostic rules.
 
 ## Analyzer plugins
 
@@ -334,7 +334,7 @@ DevAid is being developed incrementally. Completed work includes:
 - [x] HTML accessibility hygiene checks.
 - [x] GitHub Actions workflow and Docker / Compose hygiene checks.
 - [x] Python, JavaScript, package-manager, and multi-language project detection.
-- [x] Markdown and JSON diagnostic report export.
+- [x] Markdown and JSON diagnostic report export.\n- [x] Offline Markdown link, changelog consistency, OpenAPI JSON structure, and environment-template checks.
 - [x] Interactive CLI dashboard, custom diagnostic profiles, and analyzer plugin extension points.
 - [x] Static browser utilities for common developer workflows.
 - [x] Cross-platform binary build workflow and v0.1.0 release.
