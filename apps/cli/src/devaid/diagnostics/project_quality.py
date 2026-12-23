@@ -325,5 +325,6 @@ def check_env_template(path: Path) -> None:
     console.print(f"Referenced: {len(referenced)} • Declared: {len(declared)} • "
                   f"Missing: {len(missing)} • Unused: {len(unused)}")
     console.print(
-        "[dim]Only variable names are inspected. Real .env files and their values are never read.[/dim]"
+        "[dim]Only variable names are inspected. Real .env files and their values "
+        "are never read.[/dim]"
     )
