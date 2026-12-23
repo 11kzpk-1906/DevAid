@@ -1,5 +1,6 @@
 """Tests for the combined Full Doctor command."""
 
+import json
 from pathlib import Path
 
 from devaid.main import app
@@ -29,14 +30,16 @@ def test_full_doctor_runs_all_local_checks(tmp_path: Path) -> None:
     )
 
     (tmp_path / "CHANGELOG.md").write_text("## Unreleased\n", encoding="utf-8")
-    (tmp_path / "openapi.json").write_text(
-        '{
-            "openapi": "3.1.0",
-            "info": {"title": "Sample", "version": "1"},
-            "paths": {"/health": {"get": {"responses": {"200": {"description": "OK"}}}}},
-        }',
-        encoding="utf-8",
-    )
+    spec = {
+        "openapi": "3.1.0",
+        "info": {"title": "Sample", "version": "1"},
+        "paths": {
+            "/health": {
+                "get": {"responses": {"200": {"description": "OK"}}}
+            }
+        },
+    }
+    (tmp_path / "openapi.json").write_text(json.dumps(spec), encoding="utf-8")
     (tmp_path / ".env.example").write_text("APP_MODE=\n", encoding="utf-8")
     (tmp_path / "app.py").write_text('import os\nos.getenv("APP_MODE")\n', encoding="utf-8")
 
