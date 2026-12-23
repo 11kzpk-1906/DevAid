@@ -665,7 +665,7 @@ def config_init(path: Path = Path(".")) -> None:
 
 
 @app.command()
-def dashboard(path: Path = Path(".")) -> None:
+def dashboard(path: Path = DEFAULT_PATH_ARGUMENT) -> None:
     """Open an interactive terminal menu for common DevAid diagnostics."""
     if not path.exists() or not path.is_dir():
         console.print("[bold red]Error:[/bold red] Invalid project directory.")
