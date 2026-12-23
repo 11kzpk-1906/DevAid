@@ -228,7 +228,7 @@ def _validate_openapi_document(data: object) -> list[str]:
 def check_openapi(path: Path) -> None:
     """Perform a dependency-free structural check of JSON OpenAPI and Swagger documents."""
     if path.is_file():
-        candidates = [path] if path.suffix.lower() == ".json" else []
+        candidates = [path.resolve()] if path.suffix.lower() == ".json" else []
         root = path.parent.resolve()
     else:
         root = _project_root(path)
