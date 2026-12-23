@@ -179,15 +179,14 @@ def test_coverage_runner_is_explicit_and_uses_fixed_arguments(
     assert "shell" not in calls["kwargs"]
 
 
-
 def test_history_uses_cross_ecosystem_test_discovery(tmp_path: Path) -> None:
-    (tmp_path / "contest.py").write_text("pass\\n")
+    (tmp_path / "contest.py").write_text("pass\n")
     (tmp_path / "src").mkdir()
     (tmp_path / "src" / "Button.test.tsx").write_text("test('button', () => {})")
     (tmp_path / "pkg").mkdir()
-    (tmp_path / "pkg" / "service_test.go").write_text("package pkg\\n")
+    (tmp_path / "pkg" / "service_test.go").write_text("package pkg\n")
     (tmp_path / "tests").mkdir()
-    (tmp_path / "tests" / "integration.rs").write_text("#[test] fn works() {}\\n")
+    (tmp_path / "tests" / "integration.rs").write_text("#[test] fn works() {}\n")
 
     output = tmp_path / ".devaid" / "history.json"
     result = save_history(tmp_path, output)
