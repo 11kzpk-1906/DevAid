@@ -1,4 +1,5 @@
 import os
+from fnmatch import fnmatch
 from pathlib import Path
 
 import typer
@@ -40,17 +41,9 @@ def _has_tests(path: Path) -> bool:
         relative = Path(current).relative_to(path)
         names = set(files)
         if relative == Path(".") or relative.parts[0] in {"tests", "test"}:
-            if any(
-                name.startswith("test_") and name.endswith(".py")
-                or name.endswith("_test.py")
-                for name in names
-            ):
+            if any(fnmatch(name, pattern) for name in names for pattern in python_patterns):
                 return True
-        if any(
-            name.endswith((".test.js", ".test.jsx", ".test.ts", ".test.tsx",
-                           ".spec.js", ".spec.jsx", ".spec.ts", ".spec.tsx"))
-            for name in names
-        ):
+        if any(fnmatch(name, pattern) for name in names for pattern in web_patterns):
             return True
         if any(name.endswith("_test.go") for name in names):
             return True
