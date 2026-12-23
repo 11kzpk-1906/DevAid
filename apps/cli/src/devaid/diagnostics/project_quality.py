@@ -151,7 +151,9 @@ def check_changelog(path: Path) -> None:
     versions = re.findall(r"^##\s+\[(\d+\.\d+\.\d+)\]\s+-\s+(\d{4}-\d{2}-\d{2})\s*$",
                           content, flags=re.M)
     version_numbers = [version for version, _ in versions]
-    duplicates = sorted({version for version in version_numbers if version_numbers.count(version) > 1})
+    duplicates = sorted(
+        {version for version in version_numbers if version_numbers.count(version) > 1}
+    )
     if duplicates:
         issues.append("Duplicate release version headings: " + ", ".join(duplicates))
     headings = re.findall(r"^##\s+(.+?)\s*$", content, flags=re.M)
@@ -167,10 +169,16 @@ def check_changelog(path: Path) -> None:
         ("Unreleased section", not any("Unreleased" in issue for issue in issues),
          "Present" if not any("Unreleased" in issue for issue in issues) else "Missing"),
         ("Escaped newlines", not any("escaped" in issue for issue in issues),
-         "No literal escaped newlines" if not any("escaped" in issue for issue in issues) else "Found literal \\n"),
+         "No literal escaped newlines"
+         if not any("escaped" in issue for issue in issues)
+         else "Found literal \\n"),
         ("Release headings", not any("Malformed" in issue for issue in issues),
          f"{len(versions)} dated version heading(s)"),
-        ("Unique versions", not duplicates, "No duplicate versions" if not duplicates else ", ".join(duplicates)),
+        (
+            "Unique versions",
+            not duplicates,
+            "No duplicate versions" if not duplicates else ", ".join(duplicates),
+        ),
     ]
     for label, passed, detail in checks:
         table.add_row(label, "[green]PASS[/green]" if passed else "[red]ERROR[/red]", detail)
@@ -185,7 +193,8 @@ def _validate_openapi_document(data: object) -> list[str]:
     issues: list[str] = []
     if not isinstance(data, dict):
         return ["Top-level JSON value must be an object."]
-    if not (isinstance(data.get("openapi"), str) and data["openapi"].startswith("3.")) and data.get("swagger") != "2.0":
+    is_openapi_3 = isinstance(data.get("openapi"), str) and data["openapi"].startswith("3.")
+    if not is_openapi_3 and data.get("swagger") != "2.0":
         issues.append("Expected an OpenAPI 3.x or Swagger 2.0 version field.")
     info = data.get("info")
     if not isinstance(info, dict):
@@ -253,12 +262,18 @@ def check_openapi(path: Path) -> None:
         except (OSError, UnicodeDecodeError, json.JSONDecodeError) as error:
             issues = [f"Could not parse JSON: {error}"]
         total_issues += len(issues)
-        relative = candidate.name if candidate.parent == root else candidate.relative_to(root).as_posix()
+        relative = (
+            candidate.name
+            if candidate.parent == root
+            else candidate.relative_to(root).as_posix()
+        )
         table.add_row(relative, "[green]PASS[/green]" if not issues else "[red]ERROR[/red]",
                       "Structure looks valid" if not issues else "; ".join(issues))
     console.print(table)
     console.print(f"Specifications: {len(candidates)} • Issues: {total_issues}")
-    console.print("[dim]Structural JSON validation only; this is not a full OpenAPI schema validator.[/dim]")
+    console.print(
+        "[dim]Structural JSON validation only; this is not a full OpenAPI schema validator.[/dim]"
+    )
 
 
 def check_env_template(path: Path) -> None:
@@ -297,10 +312,18 @@ def check_env_template(path: Path) -> None:
     for name in missing:
         table.add_row(name, "[red]MISSING[/red]", "Referenced in source but absent from template")
     for name in unused:
-        table.add_row(name, "[yellow]UNUSED[/yellow]", "Declared in template; no static source reference found")
+        table.add_row(
+            name,
+            "[yellow]UNUSED[/yellow]",
+            "Declared in template; no static source reference found",
+        )
     if not missing and not unused:
-        table.add_row("-", "[green]PASS[/green]", "Template keys match recognized source references")
+        table.add_row(
+            "-", "[green]PASS[/green]", "Template keys match recognized source references"
+        )
     console.print(table)
     console.print(f"Referenced: {len(referenced)} • Declared: {len(declared)} • "
                   f"Missing: {len(missing)} • Unused: {len(unused)}")
-    console.print("[dim]Only variable names are inspected. Real .env files and their values are never read.[/dim]")
+    console.print(
+        "[dim]Only variable names are inspected. Real .env files and their values are never read.[/dim]"
+    )
