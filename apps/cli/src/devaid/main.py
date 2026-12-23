@@ -711,7 +711,7 @@ def dashboard(path: Path = DEFAULT_PATH_ARGUMENT) -> None:
         elif choice == "report":
             report(path)
         elif choice == "migration":
-            migrate_analyze(path)
+            migrate_analyze(path, target=None)
         elif choice == "plugins":
             list_plugins()
 
