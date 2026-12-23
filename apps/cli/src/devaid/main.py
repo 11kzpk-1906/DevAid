@@ -40,6 +40,12 @@ from devaid.diagnostics.health import health_check
 from devaid.diagnostics.javascript import javascript_doctor
 from devaid.diagnostics.package_manager import package_doctor
 from devaid.diagnostics.performance import performance_doctor
+from devaid.diagnostics.project_quality import (
+    check_changelog,
+    check_env_template,
+    check_markdown_links,
+    check_openapi,
+)
 from devaid.diagnostics.python_project import python_doctor
 from devaid.diagnostics.release import release_doctor
 from devaid.diagnostics.reports import report
@@ -120,6 +126,10 @@ app.command(name="config")(check_config)
 app.command(name="env")(check_environment)
 app.command(name="api")(inspect_api)
 app.command(name="docs")(check_documentation)
+app.command(name="links")(check_markdown_links)
+app.command(name="changelog-check")(check_changelog)
+app.command(name="openapi")(check_openapi)
+app.command(name="env-template")(check_env_template)
 app.command(name="security")(check_security)
 app.command(name="security-code")(check_security_code)
 app.command(name="security-score")(security_score)

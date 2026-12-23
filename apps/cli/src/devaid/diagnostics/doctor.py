@@ -20,6 +20,12 @@ from devaid.diagnostics.health import health_check
 from devaid.diagnostics.javascript import javascript_doctor
 from devaid.diagnostics.package_manager import package_doctor
 from devaid.diagnostics.performance import performance_doctor
+from devaid.diagnostics.project_quality import (
+    check_changelog,
+    check_env_template,
+    check_markdown_links,
+    check_openapi,
+)
 from devaid.diagnostics.python_project import python_doctor
 from devaid.diagnostics.release import release_doctor
 from devaid.diagnostics.security import check_security
@@ -90,6 +96,10 @@ def _run_checks(path: Path, *, remote: bool) -> None:
         ("packages", "Package manager consistency", lambda: package_doctor(root)),
         ("python", "Python project conventions", lambda: python_doctor(root)),
         ("javascript", "JavaScript project conventions", lambda: javascript_doctor(root)),
+        ("links", "Markdown local links", lambda: check_markdown_links(root)),
+        ("changelog", "Changelog consistency", lambda: check_changelog(root)),
+        ("openapi", "OpenAPI specifications", lambda: check_openapi(root)),
+        ("env-template", "Environment template consistency", lambda: check_env_template(root)),
         ("languages", "Programming language detection", lambda: analyze_project(root)),
     )
 

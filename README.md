@@ -49,7 +49,7 @@ DevAid is designed around three principles:
 | --- | --- |
 | **Project health** | Inspect project structure, languages, frameworks, dependencies, configuration, documentation, and environment setup. |
 | **Security hygiene** | Find likely exposed secrets, review risky source patterns, inspect CI/container settings, and calculate a security posture score. |
-| **Testing & delivery** | Detect common Python, JavaScript/TypeScript, Go, and Rust test files; check test readiness, review release metadata, inspect deployment configuration, and generate diagnostic reports. |
+| **Testing & delivery** | Detect common Python, JavaScript/TypeScript, Go, and Rust test files; check test readiness, review release metadata, inspect deployment configuration, validate Markdown links and changelog structure, and inspect OpenAPI contracts. |
 | **Project safety nets** | Create and verify ZIP backups, restore into a new directory, and compare file-hash snapshots. |
 | **Developer utilities** | Explore Git state, inspect APIs, generate SBOMs, review licenses, and export SARIF. |
 | **Browser toolkit** | Use static utilities for JSON, YAML, regex, text diffs, Docker, GitHub workflows, README quality, and more. |
@@ -178,6 +178,10 @@ Run `devaid --help` to see the commands available in your installed version. Com
 | `devaid env` | Report local development environment information. |
 | `devaid api URL` | Send a read-only HTTP GET and inspect the response. |
 | `devaid docs PATH` | Check documentation file and section completeness. |
+| `devaid links PATH` | Check local Markdown links, file targets, and heading anchors without network access. |
+| `devaid changelog-check PATH` | Validate Unreleased sections, dated release headings, duplicate versions, and escaped newlines. |
+| `devaid openapi PATH` | Structurally validate discovered OpenAPI 3.x / Swagger 2.0 JSON documents. |
+| `devaid env-template PATH` | Compare source-code environment-variable references with a template without reading `.env` values. |
 | `devaid security PATH` | Scan local project files for common secret and security hygiene issues. |
 | `devaid security-code PATH` | Scan Python and JavaScript/TypeScript source for selected risky coding patterns. |
 | `devaid security-score PATH` | Calculate a weighted, local security posture score with actionable findings. |
@@ -203,7 +207,15 @@ Run `devaid --help` to see the commands available in your installed version. Com
 
 Snapshots are stored as local JSON files and contain relative paths, file sizes, and SHA-256 hashes, not file contents. Common secret files (such as `.env`, private keys, and credential files), version-control folders, virtual environments, caches, and dependency directories are excluded by default. Review the archive before sharing it. Restore requires a destination that does not already exist; DevAid never overwrites an existing project directory.
 
-Remote Doctor requires Git to be installed and available on PATH. It currently accepts credential-free HTTPS clone URLs for public repositories. The clone is shallow, stored in a temporary directory, and removed after the report. Remote checks are static and read-only: DevAid does not run repository scripts, install dependencies, or upload source code. Machine-specific Environment diagnostics are omitted for remote scans.\n\nExample:\n\n```bash\ndevaid doctor https://github.com/owner/repository.git\n```\n\nUse `devaid COMMAND --help` for command-specific options.
+Remote Doctor requires Git to be installed and available on PATH. It currently accepts credential-free HTTPS clone URLs for public repositories. The clone is shallow, stored in a temporary directory, and removed after the report. Remote checks are static and read-only: DevAid does not run repository scripts, install dependencies, or upload source code. Machine-specific Environment diagnostics are omitted for remote scans.
+
+Example:
+
+```bash
+devaid doctor https://github.com/owner/repository.git
+```
+
+Use `devaid COMMAND --help` for command-specific options.
 
 ## Install and run from source
 
@@ -282,7 +294,7 @@ Example:
 skip = ["accessibility", "performance"]
 ```
 
-The full doctor validates the configuration before running. Supported skip keys include health, dependencies, configuration, deployment, documentation, security, tests, Git, release, performance, accessibility, workflows, Docker, packages, Python, JavaScript, and environment. Skipping a report does not change the underlying diagnostic rules.
+The full doctor validates the configuration before running. Supported skip keys include health, dependencies, configuration, deployment, documentation, security, tests, Git, release, performance, accessibility, workflows, Docker, packages, Python, JavaScript, environment, links, changelog, openapi, and env-template. Skipping a report does not change the underlying diagnostic rules.
 
 ## Analyzer plugins
 
@@ -335,6 +347,7 @@ DevAid is being developed incrementally. Completed work includes:
 - [x] GitHub Actions workflow and Docker / Compose hygiene checks.
 - [x] Python, JavaScript, package-manager, and multi-language project detection.
 - [x] Markdown and JSON diagnostic report export.
+- [x] Offline Markdown link, changelog consistency, OpenAPI JSON structure, and environment-template checks.
 - [x] Interactive CLI dashboard, custom diagnostic profiles, and analyzer plugin extension points.
 - [x] Static browser utilities for common developer workflows.
 - [x] Cross-platform binary build workflow and v0.1.0 release.

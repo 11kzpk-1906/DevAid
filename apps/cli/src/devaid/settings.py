@@ -20,6 +20,10 @@ VALID_DOCTOR_CHECKS = {
     "python",
     "javascript",
     "environment",
+    "links",
+    "changelog",
+    "openapi",
+    "env-template",
 }
 
 DEFAULT_CONFIG = """# DevAid project configuration.

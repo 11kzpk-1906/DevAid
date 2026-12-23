@@ -8,6 +8,11 @@
 - Expanded source-language recognition across mainstream, domain-specific, scientific, infrastructure, query, hardware-description, and legacy language ecosystems.
 - Added language detection to the full `devaid doctor` report for both local and remote repository scans.
 - Kept detection static and read-only; repositories are never executed.
+- Added `devaid links` to check local Markdown targets and heading anchors without network requests.
+- Added `devaid changelog-check` to validate Unreleased sections, release headings, duplicate versions, and escaped line breaks.
+- Added `devaid openapi` for dependency-free structural checks of OpenAPI 3.x and Swagger 2.0 JSON specifications.
+- Added `devaid env-template` to compare recognized source environment-variable references with template keys without reading `.env` values.
+- Integrated the four project-quality checks into Full Doctor and configurable skip profiles.
 
 # Changelog
 
