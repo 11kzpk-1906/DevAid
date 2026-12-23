@@ -93,7 +93,7 @@ def test_openapi_check_reports_missing_responses_and_duplicate_ids(tmp_path: Pat
 
     assert result.exit_code == 0
     assert "missing responses" in result.output
-    assert "Duplicate operationId: same" in result.output
+    assert "Duplicate operationId: same" in " ".join(result.output.split())
 
 
 def test_env_template_compares_names_without_reading_env_values(tmp_path: Path) -> None:
