@@ -335,9 +335,19 @@ Developer projects may contain credentials, private source code, customer data, 
 
 Please do not include real credentials, access tokens, private keys, or confidential project data in issues or discussions.
 
-## Coming next: `devaid-module`
+## DevAid Module
 
-A separate DevAid-related project, `devaid-module`, is quietly taking shape. We're sharing the name now; its scope and release details will be announced later.
+The companion [DevAid Module](https://github.com/11kzpk-1906/devaid-module) is the reusable Python package behind a growing set of developer diagnostics. It is maintained separately from this standalone CLI project and has its own versioning and release cycle.
+
+- **Package:** `devaid-module`
+- **Import / command:** `devaid`
+- **Python:** 3.11+
+- **Platforms:** Windows, macOS, and Linux
+- **Design:** local-first project inspection, with no project-code execution in the supported inspection API
+
+The module's source is prepared for **v0.2.0**. Its GitHub release and PyPI publication are separate from DevAid CLI releases; check the [module releases](https://github.com/11kzpk-1906/devaid-module/releases) and [PyPI project page](https://pypi.org/project/devaid-module/) for the published version before installing.
+
+See the [DevAid Module README](https://github.com/11kzpk-1906/devaid-module#readme) for installation, API documentation, supported diagnostics, and release status.
 
 ## Roadmap
 
